@@ -54,10 +54,6 @@ const SCHEMA = [
     PRIMARY KEY (user_id, tournament_id, player_id)
   )`,
   `CREATE INDEX IF NOT EXISTS idx_points_user ON points (user_id)`,
-  `CREATE TABLE IF NOT EXISTS api_calls (
-    id {{PK}}, created_at TEXT NOT NULL, ym TEXT NOT NULL, endpoint TEXT NOT NULL, ok INTEGER NOT NULL, note TEXT
-  )`,
-  `CREATE INDEX IF NOT EXISTS idx_api_calls_ym ON api_calls (ym)`,
   `CREATE TABLE IF NOT EXISTS audit_log (
     id {{PK}}, created_at TEXT NOT NULL, actor TEXT NOT NULL, action TEXT NOT NULL, details TEXT
   )`,

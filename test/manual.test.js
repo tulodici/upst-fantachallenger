@@ -210,3 +210,37 @@ test('sync: un JSON malformato non blocca gli altri file', async () => {
   assert.ok(r.some((l) => /ranking\.json: JSON non valido/.test(l)));
   assert.ok(r.some((l) => /Tabelloni 2027-01-04/.test(l)));
 });
+
+test('nomi: suggerimenti per ordine invertito, nome abbreviato e refusi; nessun falso allarme sugli esordienti', async () => {
+  const { suggest } = await import('../src/names.js');
+  const rk = [{ name: 'Yi Zhou', rank: 300 }, { name: 'Mackenzie McDonald', rank: 272 }, { name: 'Dmitry Popko', rank: 250 }, { name: 'Luca Nardi', rank: 120 }];
+  assert.equal(suggest('Zhou Yi', rk).name, 'Yi Zhou');
+  assert.equal(suggest('Mac McDonald', rk).name, 'Mackenzie McDonald');
+  assert.equal(suggest('Dmitri Popko', rk).name, 'Dmitry Popko');
+  assert.equal(suggest('Luca Napolitano', rk), null);
+  assert.equal(suggest('Marco Rossi', rk), null);
+});
+
+test('nomi: variante non risolta blocca il tabellone; alias e conferma la sbloccano', async () => {
+  const { validateDraws } = await import('../src/validate.js');
+  const { applyAliases, loadAliases } = await import('../src/names.js');
+  const ranking = [{ name: 'Mackenzie McDonald', rank: 272 }, { name: 'Ana Uno', rank: 100 }];
+  const draw = () => ({ tournaments: [{ id: 'a', name: 'A', draw: [...Array.from({ length: 30 }, (_, i) => ({ name: `Gioc ${i}`, country: 'ITA', seed: i < 8 ? i + 1 : null })), { name: 'Mac McDonald', country: 'USA' }, { name: 'Ana Uno', country: 'ITA' }] }] });
+  const blocked = validateDraws(draw(), ranking);
+  assert.match(blocked.errors.join(), /Mac McDonald.*somiglia a "Mackenzie McDonald".*272/);
+  const dir = await mkdtemp(path.join(tmpdir(), 'fc-al-'));
+  await writeFile(path.join(dir, 'aliases.json'), JSON.stringify({ 'Mac McDonald': 'Mackenzie McDonald' }));
+  const al = await loadAliases(dir);
+  assert.deepEqual(validateDraws(applyAliases(draw(), al.canon), ranking, al.confirmed).errors.filter((e) => /McDonald/.test(e)), []);
+  await writeFile(path.join(dir, 'aliases.json'), JSON.stringify({ 'Mac McDonald': 'Mac McDonald' }));
+  const al2 = await loadAliases(dir);
+  assert.deepEqual(validateDraws(draw(), ranking, al2.confirmed).errors.filter((e) => /McDonald/.test(e)), []);
+});
+
+test('nomi: risultato con nome scritto male segnala il giocatore del tabellone', async () => {
+  const { validateResults } = await import('../src/validate.js');
+  const draws = new Map([['a', new Set(['yizhou', 'bo', 'cy', 'di'])]]);
+  const names = new Map([['a', ['Yi Zhou', 'Bo', 'Cy', 'Di']]]);
+  const r = validateResults({ tournaments: [{ id: 'a', winner: 'Zhou Yi', finalist: 'Bo', semifinalists: ['Cy', 'Di'] }] }, draws, names);
+  assert.match(r.errors.join(), /Zhou Yi non è nel tabellone \(forse "Yi Zhou"/);
+});

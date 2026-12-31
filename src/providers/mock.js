@@ -39,23 +39,22 @@ export function createMockProvider({ totalPlayers = 950, pageSize = 100, tournam
 
   return {
     name: 'mock',
-    async fetchRankingPage(page, api) {
-      return api.request(`mock:ranking?page=${page}`, async () => {
+    async fetchRankingPage(page) {
+      return (async () => {
         const start = (page - 1) * pageSize + 1;
         const end = Math.min(page * pageSize, totalPlayers);
         const players = [];
         for (let r = start; r <= end; r++) players.push(mockPlayer(r));
         return { players, hasMore: end < totalPlayers };
-      });
+      })();
     },
-    async fetchWeekDraws(weekStart, api) {
-      return api.request(`mock:draws?week=${weekStart}`, async () =>
-        tournamentsOf(weekStart).map((t, idx) => ({ ...t, weekStart, status: 'scheduled', draw: drawOf(weekStart, t, idx) })));
+    async fetchWeekDraws(weekStart) {
+      return tournamentsOf(weekStart).map((t, idx) => ({ ...t, weekStart, status: 'scheduled', draw: drawOf(weekStart, t, idx) }));
     },
-    async fetchWeekResults(weekStart, tournaments, api) {
+    async fetchWeekResults(weekStart, tournaments) {
       const out = [];
       for (const [idx, t] of tournaments.entries()) {
-        out.push(await api.request(`mock:results?t=${t.id}`, async () => {
+        out.push((() => {
           const draw = drawOf(weekStart, t, idx);
           const r = rng(`res-${t.id}`);
           const order = draw.filter((p) => p.kind === 'main').sort(() => r() - 0.5).slice(0, 4);
@@ -69,7 +68,7 @@ export function createMockProvider({ totalPlayers = 950, pageSize = 100, tournam
               { playerId: order[3].id, reached: 'semifinalist' },
             ],
           };
-        }));
+        })());
       }
       return out;
     },

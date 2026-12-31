@@ -1,5 +1,5 @@
 // Controlli sui file dati del provider manuale. `errors` blocca l'import, `warnings` va solo segnalato.
-import { nameKey as slug } from './providers/manual.js';
+import { nameKey as slug, suggest } from './names.js';
 
 const isBye = (p) => String(p?.name ?? '').toUpperCase() === 'BYE';
 
@@ -15,8 +15,12 @@ export function validateRanking(data) {
   return { errors, warnings };
 }
 
-/** `rankedNames`: Set degli slug dei giocatori in ranking, per avvisare di nomi sconosciuti. */
-export function validateDraws(data, rankedNames = new Set()) {
+/**
+ * `ranking`: [{ name, rank }] per riconoscere i nomi sconosciuti. Un nome fuori ranking ma molto simile a uno in ranking
+ * BLOCCA l'import (probabile variante di grafia) finche' non si aggiunge l'alias in data/aliases.json; `confirmed` = nomi gia' confermati diversi.
+ */
+export function validateDraws(data, ranking = [], confirmed = new Set()) {
+  const rankedNames = new Set(ranking.map((p) => slug(p.name)));
   const errors = []; const warnings = [];
   const ts = data?.tournaments ?? [];
   if (!ts.length) errors.push('tabelloni: nessun torneo');
@@ -42,14 +46,20 @@ export function validateDraws(data, rankedNames = new Set()) {
       if (seedNums.length > 16) errors.push(`${tag}: troppe teste di serie (${seedNums.length})`);
     }
     const unknown = rankedNames.size ? real.filter((p) => !rankedNames.has(slug(p.name))).map((p) => p.name) : [];
-    if (unknown.length) warnings.push(`${tag}: ${unknown.length} non in ranking (top-1000): ${unknown.slice(0, 6).join(', ')}${unknown.length > 6 ? '…' : ''}`);
+    const plain = [];
+    for (const n of unknown) {
+      const s = confirmed.has(slug(n)) ? null : suggest(n, ranking);
+      if (s) errors.push(`${tag}: "${n}" non è nel ranking ma somiglia a "${s.name}" (${s.rank ?? '?'}°, ${s.why}). Stessa persona: aggiungi "${n}": "${s.name}" in data/aliases.json. Persona diversa: aggiungi "${n}": "${n}".`);
+      else plain.push(n);
+    }
+    if (plain.length) warnings.push(`${tag}: ${plain.length} fuori dai primi 1000 (esordienti o senza punti ATP?): ${plain.slice(0, 25).join(', ')}${plain.length > 25 ? '…' : ''}`);
     if (!real.every((p) => p.country)) warnings.push(`${tag}: alcuni giocatori senza nazione`);
   }
   return { errors, warnings };
 }
 
 /** `drawsByTournament`: Map id -> Set di slug dei partecipanti (se noti) per verificare che l'esito sia coerente. */
-export function validateResults(data, drawsByTournament = new Map()) {
+export function validateResults(data, drawsByTournament = new Map(), drawNames = new Map()) {
   const errors = []; const warnings = [];
   for (const t of data?.tournaments ?? []) {
     const tag = t.name ?? t.id ?? '?';
@@ -58,8 +68,12 @@ export function validateResults(data, drawsByTournament = new Map()) {
     if (four.length !== 4 || four.some((n) => !n)) { errors.push(`${tag}: servono vincitore, finalista e 2 semifinalisti`); continue; }
     if (new Set(four.map(slug)).size !== 4) errors.push(`${tag}: i quattro nomi non sono tutti diversi`);
     const draw = drawsByTournament.get(String(t.id));
-    if (draw) for (const n of four) if (!draw.has(slug(n))) errors.push(`${tag}: ${n} non è nel tabellone`);
-    else if (!draw) warnings.push(`${tag}: tabellone non noto, esito non verificabile`);
+    if (draw) {
+      for (const n of four) if (!draw.has(slug(n))) {
+        const s = suggest(n, (drawNames.get(String(t.id)) ?? []).map((name) => ({ name })));
+        errors.push(`${tag}: ${n} non è nel tabellone${s ? ` (forse "${s.name}": ${s.why}; se è lui correggi il nome o aggiungi l'alias in data/aliases.json)` : ''}`);
+      }
+    } else warnings.push(`${tag}: tabellone non noto, esito non verificabile`);
   }
   return { errors, warnings };
 }

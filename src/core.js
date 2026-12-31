@@ -3,7 +3,6 @@ import {
 } from '../shared/rules.js';
 import { nameKey } from './providers/manual.js';
 import { addDays, dayOfWeekOf, mondayOf, romeParts, romeToUtc, windowOf, windowState } from './time.js';
-import { QuotaExhaustedError } from './apiClient.js';
 import { buildXlsx, colName, STYLE } from './xlsx.js';
 
 export class AppError extends Error {
@@ -17,7 +16,7 @@ export class AppError extends Error {
 
 const MAX_JOB_ATTEMPTS = 3;
 
-export function createCore({ db, provider, api, bot, clock, config = {} }) {
+export function createCore({ db, provider, bot, clock, config = {} }) {
   const allowCaptainInRoster = Boolean(config.allowCaptainInRoster);
   const iso = () => clock().toISOString();
 
@@ -30,8 +29,6 @@ export function createCore({ db, provider, api, bot, clock, config = {} }) {
 
   async function context(now = clock()) {
     const w = { ...windowState(now) };
-    // Solo per collaudo (TEST_WINDOW_OPEN=1): finestra sempre aperta sulla settimana corrente. Da togliere prima del lancio.
-    if (config.testWindowOpen) { w.open = true; w.closes = new Date(now.getTime() + 3600e3); }
     const ref = await db.get('SELECT MAX(week_start) AS w FROM rankings WHERE week_start < ?', [w.weekStart]);
     const refWeek = ref?.w ?? null;
     const nextOpens = now < w.opens ? w.opens : w.open ? null : windowOf(addDays(w.weekStart, 7)).opens;
@@ -459,19 +456,7 @@ export function createCore({ db, provider, api, bot, clock, config = {} }) {
     return { rows: users.length, tournaments: tournaments.length, xlsx };
   }
 
-  /** Elimina la squadra di un utente (con scelte, snapshot e punti): per ripetere l'iscrizione da zero durante i collaudi. */
-  async function deleteTeam(telegramId) {
-    const u = await db.get('SELECT id FROM users WHERE telegram_id = ?', [String(telegramId)]);
-    if (!u) return { removed: 0 };
-    await db.tx(async (t) => {
-      for (const table of ['points', 'roster_snapshots', 'rosters', 'captain_terms']) await t.run(`DELETE FROM ${table} WHERE user_id = ?`, [u.id]);
-      await t.run('DELETE FROM users WHERE id = ?', [u.id]);
-    });
-    await recomputePoints();
-    return { removed: 1 };
-  }
-
-  /** Lancio: elimina TUTTE le squadre (iscritti, rose, snapshot, punti). Tornei, giocatori, risultati e quota API restano. */
+  /** Lancio: elimina TUTTE le squadre (iscritti, rose, snapshot, punti). Tornei, giocatori e risultati restano. */
   async function deleteAllTeams(actor) {
     const n = (await db.get('SELECT COUNT(*) AS n FROM users')).n;
     await db.tx(async (t) => {
@@ -494,85 +479,6 @@ export function createCore({ db, provider, api, bot, clock, config = {} }) {
     });
     await audit(actor, 'admin:reset-season', { teams: teams.removed, tournaments: before });
     return { teams: teams.removed, tournaments: before };
-  }
-
-  // ---------------------------------------------------------------- squadre fittizie per il collaudo (/demo)
-
-  const DEMO_PREFIX = 'demo-';
-  const DEMO_NAMES = ['Aces Anonimi', 'Rovescio Mancino', 'Net Cord Club', 'Tie-Break Boys', 'Smash Brothers', 'Slice & Dice', 'Serve & Volley', 'Drop Shot Team',
-    'Lob Squad', 'Deuce Ladies', 'Terra Rossa FC', 'Match Point', 'Set Up Team', 'Break Point', 'Doppio Fallo', 'Ace Hunters', 'Baseline Heroes', 'Quarti di Nobiltà', 'Challenger Fans', 'Cemento Armato'];
-
-  /** Cancella le squadre fittizie con scelte, snapshot e punti. */
-  async function removeDemoTeams() {
-    const users = await db.all(`SELECT id FROM users WHERE telegram_id LIKE ?`, [`${DEMO_PREFIX}%`]);
-    await db.tx(async (t) => {
-      for (const u of users) {
-        for (const table of ['points', 'roster_snapshots', 'rosters', 'captain_terms']) await t.run(`DELETE FROM ${table} WHERE user_id = ?`, [u.id]);
-        await t.run('DELETE FROM users WHERE id = ?', [u.id]);
-      }
-    });
-    if (users.length) await recomputePoints();
-    return { removed: users.length };
-  }
-
-  /**
-   * 20 squadre fittizie: settimana scorsa (rosa bloccata, con molti giocatori davvero arrivati a podio) e scelte casuali
-   * per la settimana corrente. Ripetibile: riparte sempre da zero. Se mancano i partecipanti della settimana scorsa li importa (costa quota).
-   */
-  async function seedDemoTeams({ count = 20 } = {}) {
-    const ctx = await context();
-    const prev = addDays(ctx.weekStart, -7);
-    await removeDemoTeams();
-    let imported = false;
-    let lastWeek = await pickOptions({ weekStart: prev });
-    if (lastWeek.length && lastWeek.every((t) => t.participants.length === 0)) { await importDraws(prev); imported = true; lastWeek = await pickOptions({ weekStart: prev }); }
-    const thisWeek = await pickOptions(ctx);
-    const prevResults = await db.all(
-      `SELECT tr.tournament_id, tr.player_id, tr.reached FROM tournament_results tr JOIN tournaments t ON t.id = tr.tournament_id WHERE t.week_start = ?`, [prev]);
-    const pos = await refPositions(ctx, [...new Set(prevResults.map((r) => r.player_id))]);
-    const captainPool = await db.all('SELECT player_id FROM rankings WHERE week_start = ? AND pos BETWEEN 201 AND ? ORDER BY pos', [ctx.refWeek, CAPTAIN_MAX_POS]);
-    if (!captainPool.length) throw new AppError('NO_RANKING', 'Ranking non disponibile', 503);
-    // generatore pseudo-casuale con seme fisso: risultati ripetibili
-    let seed = 20261118;
-    const rnd = () => { seed = (seed + 0x6d2b79f5) | 0; let x = Math.imul(seed ^ (seed >>> 15), 1 | seed); x = (x + Math.imul(x ^ (x >>> 7), 61 | x)) ^ x; return ((x ^ (x >>> 14)) >>> 0) / 4294967296; };
-    const pick = (arr) => arr[Math.floor(rnd() * arr.length)];
-    const goodCaptains = prevResults.filter((r) => { const q = pos.get(r.player_id); return q >= 201 && q <= POOL_SIZE; }).map((r) => r.player_id);
-
-    const regAt = romeToUtc(prev, 10).toISOString();
-    let nextWeekPicks = 0;
-    let lastWeekPicks = 0;
-    await db.tx(async (t) => {
-      for (let i = 0; i < count; i++) {
-        const captain = i < 6 && goodCaptains.length ? pick(goodCaptains) : pick(captainPool).player_id;
-        await t.run('INSERT INTO users (telegram_id, team_name, captain_id, reg_week, registered_at) VALUES (?, ?, ?, ?, ?)',
-          [`${DEMO_PREFIX}${String(i + 1).padStart(2, '0')}`, DEMO_NAMES[i % DEMO_NAMES.length], captain, prev, regAt]);
-        const u = await t.get('SELECT id FROM users WHERE telegram_id = ?', [`${DEMO_PREFIX}${String(i + 1).padStart(2, '0')}`]);
-        const choose = (tournaments, podiumShare) => {
-          const ids = [];
-          for (const tr of tournaments) {
-            if (rnd() < 0.15) continue; // salta il torneo
-            const podium = prevResults.filter((r) => r.tournament_id === tr.id && r.player_id !== captain).map((r) => r.player_id);
-            const pool = tr.participants.map((x) => x.playerId).filter((x) => x !== captain && !ids.includes(x));
-            const id = podium.length && rnd() < podiumShare ? pick(podium) : pool.length ? pick(pool) : null;
-            if (id && !ids.includes(id)) ids.push(id);
-          }
-          return ids;
-        };
-        const before = choose(lastWeek, 0.45); // "alcuni dei giocatori corretti"
-        const now = choose(thisWeek, 0);
-        lastWeekPicks += before.length;
-        nextWeekPicks += now.length;
-        const stamp = regAt;
-        await t.run(`INSERT INTO rosters (user_id, week_start, player_ids, status, updated_at) VALUES (?, ?, ?, 'locked', ?)`, [u.id, prev, JSON.stringify(before), stamp]);
-        for (const id of before) {
-          await t.run('INSERT INTO roster_snapshots (user_id, week_start, player_id, ref_pos) VALUES (?, ?, ?, NULL) ON CONFLICT DO NOTHING', [u.id, prev, id]);
-        }
-        await t.run(`INSERT INTO rosters (user_id, week_start, player_ids, status, updated_at) VALUES (?, ?, ?, 'draft', ?)`, [u.id, ctx.weekStart, JSON.stringify(now), iso()]);
-      }
-      await t.run('INSERT INTO snapshot_weeks (week_start, created_at) VALUES (?, ?) ON CONFLICT DO NOTHING', [prev, iso()]);
-    });
-    await recomputePoints();
-    return { teams: count, lastWeek: prev, lastWeekPicks, thisWeek: ctx.weekStart, thisWeekPicks: nextWeekPicks, importedDraws: imported };
   }
 
   async function myPoints(user) {
@@ -741,7 +647,7 @@ export function createCore({ db, provider, api, bot, clock, config = {} }) {
     const week = asWeek ?? mondayOf(clock());
     const all = [];
     for (let page = 1; page <= 30; page++) {
-      const r = await provider.fetchRankingPage(page, api);
+      const r = await provider.fetchRankingPage(page);
       all.push(...r.players);
       if (!r.hasMore || all.filter((p) => p.rank <= POOL_SIZE).length >= POOL_SIZE) break;
     }
@@ -777,7 +683,7 @@ export function createCore({ db, provider, api, bot, clock, config = {} }) {
 
   /**
    * Provider manuale: gli id sono slug del nome. Se in DB esiste gia' un giocatore con lo stesso nome (es. dal vecchio
-   * import SportsAPI365) si riusa il suo id, cosi' ranking, capitani e punti restano coerenti.
+   * import precedente) si riusa il suo id, cosi' ranking, capitani e punti restano coerenti.
    */
   async function nameIndex() {
     const rows = await db.all('SELECT id, name FROM players');
@@ -787,7 +693,7 @@ export function createCore({ db, provider, api, bot, clock, config = {} }) {
   }
 
   async function importDraws(weekStart) {
-    const tournaments = await provider.fetchWeekDraws(weekStart, api);
+    const tournaments = await provider.fetchWeekDraws(weekStart);
     if (provider.name === 'manual') {
       const canon = await nameIndex();
       for (const tr of tournaments) {
@@ -831,9 +737,9 @@ export function createCore({ db, provider, api, bot, clock, config = {} }) {
     const rows = await db.all('SELECT id, name, status FROM tournaments WHERE week_start = ?', [weekStart]);
     const status = new Map(rows.map((r) => [r.id, r.status]));
     const done = (id) => ['concluded', 'cancelled'].includes(status.get(id));
-    // Martedi' (RL-26): se tutti i tornei noti sono gia' chiusi non serve spendere quota.
+    // Martedi' (RL-26): se tutti i tornei noti sono gia' chiusi non c'e' nulla da riprendere.
     if (onlyIncomplete && rows.length > 0 && rows.every((r) => done(r.id))) return { week: weekStart, tournaments: 0, concluded: 0, skipped: 'tutti chiusi' };
-    let fetched = await provider.fetchWeekResults(weekStart, rows.filter((r) => !onlyIncomplete || !done(r.id)), api);
+    let fetched = await provider.fetchWeekResults(weekStart, rows.filter((r) => !onlyIncomplete || !done(r.id)));
     if (onlyIncomplete) fetched = fetched.filter((r) => !done(r.tournamentId));
     if (provider.name === 'manual') {
       const canon = await nameIndex();
@@ -875,7 +781,7 @@ export function createCore({ db, provider, api, bot, clock, config = {} }) {
 
   /**
    * Se il DB contiene dati del provider fittizio e ora si usa quello reale, elimina i dati di gioco finti
-   * (giocatori, ranking, tornei, utenti con capitani finti). La quota API e il log di audit restano.
+   * (giocatori, ranking, tornei, utenti con capitani finti). Il log di audit resta.
    * Il passaggio inverso (reale -> mock) non cancella mai nulla.
    */
   async function reconcileProvider() {
@@ -1013,13 +919,10 @@ export function createCore({ db, provider, api, bot, clock, config = {} }) {
       await audit(actor, `job:${job}`, { key, out, force });
       return { ok: true, out };
     } catch (e) {
-      const blocked = e instanceof QuotaExhaustedError;
-      await upsertJob(job, key, blocked ? 'blocked' : 'failed', blocked ? MAX_JOB_ATTEMPTS : attempts, e.message);
+      await upsertJob(job, key, 'failed', attempts, e.message);
       console.error(`[job] ${job} ${key} FALLITO (tentativo ${attempts}): ${e.message}`);
       await audit(actor, `job-failed:${job}`, { key, error: e.message });
-      if (blocked || attempts >= MAX_JOB_ATTEMPTS) {
-        await bot.notifyAdmins(`❌ Job "${job}" (${key}) fallito: ${e.message}${blocked ? ' — usa il fallback manuale.' : ''}`);
-      }
+      if (attempts >= MAX_JOB_ATTEMPTS) await bot.notifyAdmins(`❌ Job "${job}" (${key}) fallito: ${e.message}`);
       return { ok: false, error: e.message };
     }
   }
@@ -1074,7 +977,6 @@ export function createCore({ db, provider, api, bot, clock, config = {} }) {
 
   async function adminStatus() {
     return {
-      quota: await api.status(),
       jobs: await db.all('SELECT * FROM job_runs ORDER BY last_attempt_at DESC LIMIT 20'),
       users: (await db.get('SELECT COUNT(*) AS n FROM users')).n,
       lastRankingWeek: (await db.get('SELECT MAX(week_start) AS w FROM rankings')).w,
@@ -1087,8 +989,7 @@ export function createCore({ db, provider, api, bot, clock, config = {} }) {
   return {
     context, listPlayers, pickOptions, register, findUser, touchTeamName, saveRoster, getState, snapshotWeek, ensureSnapshots,
     recomputePoints, standings, completedTournaments, inProgressTournaments, nextWeekTournaments,
-    resetQuota: async (actor) => { const r = await api.reset(); await audit(actor, 'admin:quota-reset', r); return r; },
     importRanking, importDraws, importResults, sendReminders, dueJobs, runJob, defaultKey, tick,
-    adminSetResults, adminStatus, adminPicksReport, seedDemoTeams, removeDemoTeams, deleteTeam, deleteAllTeams, resetSeason, changeCaptain, audit, windowPayload, dayOfWeekOf, reconcileProvider,
+    adminSetResults, adminStatus, adminPicksReport, deleteAllTeams, resetSeason, changeCaptain, audit, windowPayload, dayOfWeekOf, reconcileProvider,
   };
 }

@@ -2,7 +2,6 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { createMockProvider } from '../src/providers/mock.js';
 import { makeCore } from './helpers.js';
-import { createApiClient, QuotaExhaustedError } from '../src/apiClient.js';
 import { romeToUtc } from '../src/time.js';
 
 const W0 = '2026-11-16'; // lunedi' (settimana di bootstrap del ranking)
@@ -198,35 +197,6 @@ test('promemoria del lunedi\' sera solo a chi non ha completato la rosa (RG-18)'
   assert.deepEqual(h.sent.map((m) => m.id).sort(), ['11', '12']);
 });
 
-test('RT-11: quota API mensile, allarme all\'80% e blocco', async () => {
-  const h = await makeCore();
-  const api = createApiClient({ db: h.db, clock: () => romeToUtc(W, 12), notifyAdmins: async (t) => h.sent.push({ admin: true, text: t }), limit: 5, backoffMs: [0] });
-  for (let i = 0; i < 4; i++) await api.request(`e${i}`, async () => i);
-  assert.equal(h.sent.filter((m) => m.admin).length, 1); // allarme una sola volta, a 4/5
-  await api.request('e5', async () => 5);
-  await assert.rejects(api.request('e6', async () => 6), QuotaExhaustedError);
-  assert.equal((await api.status()).remaining, 0);
-  // /quota reset: contatore a zero, chiamate di nuovo possibili e allarme riarmato
-  const r = await api.reset();
-  assert.equal(r.cleared, 5);
-  assert.equal((await api.status()).used, 0);
-  await api.request('e7', async () => 7);
-  for (let i = 0; i < 3; i++) await api.request(`f${i}`, async () => i);
-  assert.equal(h.sent.filter((m) => m.admin).length, 2);
-});
-
-test('RT-27: retry con backoff, 4xx non ritentati', async () => {
-  const h = await makeCore();
-  const api = createApiClient({ db: h.db, clock: () => romeToUtc(W, 12), limit: 50, backoffMs: [0], maxRetries: 2 });
-  let calls = 0;
-  const out = await api.request('flaky', async () => { if (++calls < 3) throw new Error('timeout'); return 'ok'; });
-  assert.equal(out, 'ok');
-  assert.equal(calls, 3);
-  let c2 = 0;
-  await assert.rejects(api.request('bad', async () => { c2++; const e = new Error('nope'); e.status = 401; throw e; }));
-  assert.equal(c2, 1);
-});
-
 test('tornei completati: scelta dell\'utente e punti ottenuti', async () => {
   const h = await makeCore();
   await bootstrap(h);
@@ -266,40 +236,6 @@ test('report admin: cartella XLSX con la struttura del foglio UPST', async () =>
   assert.equal(tournaments, 2);
   assert.equal(xlsx.subarray(0, 2).toString(), 'PK');
   assert.ok(xlsx.includes(Buffer.from('xl/worksheets/sheet3.xml'))); // MAIN, RANKING, Detailed_Scores
-});
-
-test('squadre fittizie: 20 squadre con scelte e punti, rimovibili', async () => {
-  const h = await makeCore();
-  await bootstrap(h);
-  h.at('2026-11-24', 16, 0); // settimana W chiusa; settimana scorsa = W0 (23-7)
-  const prev = '2026-11-16';
-  await h.core.runJob('draws', prev); // partecipanti e tornei della settimana scorsa
-  const tr = await h.db.all('SELECT id FROM tournaments WHERE week_start = ?', [prev]);
-  for (const [i, t] of tr.entries()) await h.core.adminSetResults('admin', { tournamentId: t.id, results: [
-    { playerId: `p${300 + i}`, reached: 'winner' }, { playerId: `p${310 + i}`, reached: 'finalist' }, { playerId: `p${320 + i}`, reached: 'semifinalist' }, { playerId: `p${330 + i}`, reached: 'semifinalist' }] });
-  const r = await h.core.seedDemoTeams({ count: 20 });
-  assert.equal(r.teams, 20);
-  assert.ok(r.lastWeekPicks > 0 && r.thisWeekPicks > 0);
-  const table = await h.core.standings();
-  assert.equal(table.length, 20);
-  const rep = await h.core.adminPicksReport();
-  assert.equal(rep.rows, 20);
-  assert.equal((await h.core.sendReminders()).sent ?? 0, 0); // niente promemoria alle squadre fittizie
-  assert.deepEqual(await h.core.removeDemoTeams(), { removed: 20 });
-  assert.equal((await h.core.standings()).length, 0);
-});
-
-test('deleteTeam: elimina squadra, rosa e punti di un solo utente', async () => {
-  const h = await makeCore();
-  await bootstrap(h);
-  h.at(W, 9, 0);
-  const a = await h.core.register({ telegramId: '40', teamName: 'A', captainId: 'p300' });
-  await h.core.register({ telegramId: '41', teamName: 'B', captainId: 'p301' });
-  assert.deepEqual(await h.core.deleteTeam('40'), { removed: 1 });
-  assert.equal(await h.core.findUser('40'), undefined);
-  assert.ok(await h.core.findUser('41'));
-  assert.deepEqual(await h.core.deleteTeam('40'), { removed: 0 });
-  assert.ok(a);
 });
 
 test('bonus underdog x2: solo per giocatori senza testa di serie, non cumulabile con il capitano', async () => {

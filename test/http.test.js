@@ -65,7 +65,7 @@ test('API HTTP: auth, iscrizione, rosa, classifica, admin', async () => {
     assert.equal((await call('/api/admin/status', { user: 1 })).status, 403); // non admin
     r = await call('/api/admin/status', { user: 777 });
     assert.equal(r.status, 200);
-    assert.ok(r.body.quota.used > 0);
+    assert.ok(r.body.jobs.length > 0);
     assert.equal((await call('/api/admin/recompute', { user: 777, method: 'POST' })).status, 200);
 
     const stat = await fetch(`http://127.0.0.1:${port}/shared/rules.js`);

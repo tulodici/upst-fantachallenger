@@ -3,7 +3,7 @@
 import { readFile, readdir } from 'node:fs/promises';
 import { createHash } from 'node:crypto';
 import path from 'node:path';
-import { nameKey as slug } from './providers/manual.js';
+import { nameKey as slug, loadAliases, applyAliases } from './names.js';
 import { validateRanking, validateDraws, validateResults } from './validate.js';
 
 const hashOf = (text) => createHash('sha256').update(text).digest('hex');
@@ -21,12 +21,15 @@ export async function syncManualData({ core, db, bot, dir = process.env.DATA_DIR
   const parse = (text, label) => { try { return JSON.parse(text); } catch (e) { report.push(`❌ ${label}: JSON non valido (${String(e.message).slice(0, 80)}). File ignorato.`); return null; } };
   const flag = (r) => [...r.errors.map((e) => `❌ ${e}`), ...r.warnings.map((w) => `⚠️ ${w}`)];
 
+  let aliases;
+  try { aliases = await loadAliases(dir); } catch (e) { report.push(`❌ ${e.message}. Alias ignorati.`); aliases = { canon: (n) => n, confirmed: new Set() }; }
+
   // ranking
   const rText = await read(path.join(dir, 'ranking.json'));
-  let rankedNames = new Set();
+  let ranking = [];
   if (rText) {
     const data = parse(rText, 'ranking.json');
-    if (data) rankedNames = new Set((data.players ?? []).map((p) => slug(p.name)));
+    if (data) ranking = (data.players ?? []).map((p) => ({ name: p.name, rank: p.rank }));
     const h = data ? await changed('manual:ranking', rText) : null;
     if (h) {
       const v = validateRanking(data);
@@ -36,16 +39,17 @@ export async function syncManualData({ core, db, bot, dir = process.env.DATA_DIR
   }
 
   // tabelloni
-  const drawIds = new Map();
+  const drawIds = new Map(); const drawNames = new Map();
   for (const f of await list('draws')) {
     const week = f.replace('.json', '');
     const text = await read(path.join(dir, 'draws', f));
     const data = parse(text, `draws/${f}`);
     if (!data) continue;
-    for (const t of data.tournaments ?? []) drawIds.set(String(t.id), new Set((t.draw ?? []).filter((p) => p.name).map((p) => slug(p.name))));
+    applyAliases(data, aliases.canon);
+    for (const t of data.tournaments ?? []) { drawIds.set(String(t.id), new Set((t.draw ?? []).filter((p) => p.name).map((p) => slug(p.name)))); drawNames.set(String(t.id), (t.draw ?? []).filter((p) => p.name).map((p) => p.name)); }
     const h = await changed(`manual:draws:${week}`, text);
     if (!h) continue;
-    const v = validateDraws(data, rankedNames);
+    const v = validateDraws(data, ranking, aliases.confirmed);
     if (v.errors.length) { report.push(`Tabelloni ${week} NON importati:`, ...flag(v)); continue; }
     const r = await core.importDraws(week);
     await remember(`manual:draws:${week}`, h);
@@ -71,7 +75,8 @@ export async function syncManualData({ core, db, bot, dir = process.env.DATA_DIR
     if (!h) continue;
     const data = parse(text, `results/${f}`);
     if (!data) continue;
-    const v = validateResults(data, drawIds);
+    applyAliases(data, aliases.canon);
+    const v = validateResults(data, drawIds, drawNames);
     if (v.errors.length) { report.push(`Risultati ${week} NON importati:`, ...flag(v)); continue; }
     const r = await core.importResults(week);
     await remember(`manual:results:${week}`, h);

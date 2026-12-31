@@ -9,8 +9,15 @@ Senza API esterna i job `ranking`, `draws` e `results` leggono questi file. Dopo
   `seed`: numero = testa di serie (niente bonus Underdog); `"Q"`, `"WC"`, `"LL"` = tipo di ingresso; vuoto = ammesso direttamente senza testa di serie.
 - `results/<lunedì>.json` — `{ "tournaments": [ { "id", "status": "concluded"|"cancelled", "winner", "finalist", "semifinalists": ["…","…"] } ] }`
 
-I nomi devono avere la stessa grafia usata nel ranking: se in DB esiste già un giocatore con lo stesso nome ne viene riusato l'id.
+## Nomi e alias
 
-I nomi si confrontano ignorando accenti, maiuscole, spazi e trattini ("Soon-Woo Kwon" = "Soonwoo Kwon"). Se un giocatore del tabellone non è in ranking compare un avviso: controlla che non sia una variante di grafia di uno già in `ranking.json`.
+I nomi si confrontano ignorando accenti, maiuscole, spazi e trattini ("Soon-Woo Kwon" = "Soonwoo Kwon"). Il nome nei tabelloni deve essere scritto come nel ranking: se in DB esiste già un giocatore con lo stesso nome ne viene riusato l'id.
+
+Se un nome non è nel ranking ma somiglia a uno che c'è (ordine invertito, nome abbreviato, refuso) l'import è **bloccato** e il messaggio dice quale. Lo si risolve in `aliases.json`:
+
+- `"Mac McDonald": "Mackenzie McDonald"` — è la stessa persona: il nome viene sostituito ovunque;
+- `"Luca Rossi": "Luca Rossi"` — è davvero un altro giocatore: il controllo non scatta più.
+
+I giocatori fuori dai primi 1000 senza somiglianze (esordienti, qualificati) non bloccano nulla: compaiono in un avviso nel riepilogo del bot, da guardare a colpo d'occhio.
 
 L'app controlla da sola (job `datacheck`): domenica 20:00 e lunedì 08:00 avvisa gli admin se un torneo non ha tabellone; martedì 08:00 se un torneo della settimana prima non ha risultato. Se un giocatore sparisce da un tabellone già importato (ritiro) chi lo aveva scelto riceve un messaggio.

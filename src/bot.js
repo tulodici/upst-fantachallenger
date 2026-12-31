@@ -68,19 +68,10 @@ export function createBot({ token, adminIds = [], appUrl, log = console }) {
       ].join('\n'), { openApp: true, html: true });
     }
     if (!isAdmin(from)) return;
-    if (cmd === '/quota' && args[0] === 'reset') {
-      const r = await core.resetQuota(from);
-      const q = await core.adminStatus();
-      return sendMessage(chatId, `Contatore API di ${r.month} azzerato (cancellate ${r.cleared} chiamate). Quota: ${q.quota.used}/${q.quota.limit}.`);
-    }
-    if (cmd === '/quota') {
-      const q = await core.adminStatus();
-      return sendMessage(chatId, `Quota API ${q.quota.month}: ${q.quota.used}/${q.quota.limit} (restano ${q.quota.remaining}).`);
-    }
     if (cmd === '/stato') {
       const q = await core.adminStatus();
       const jobs = q.jobs.slice(0, 6).map((j) => `${j.job} ${j.run_key}: ${j.status}${j.status === 'done' ? '' : ' – ' + String(j.message).slice(0, 80)}`).join('\n');
-      return sendMessage(chatId, `Provider: ${q.provider}\nGiocatori: ${q.players} · Tornei: ${q.tournaments} · Iscritti: ${q.users}\nUltimo ranking: ${q.lastRankingWeek ?? '—'}\nQuota API: ${q.quota.used}/${q.quota.limit}\n\n${jobs || 'Nessun job eseguito'}`);
+      return sendMessage(chatId, `Provider: ${q.provider}\nGiocatori: ${q.players} · Tornei: ${q.tournaments} · Iscritti: ${q.users}\nUltimo ranking: ${q.lastRankingWeek ?? '—'}\n\n${jobs || 'Nessun job eseguito'}`);
     }
     if (cmd === '/scelte') {
       const r = await core.adminPicksReport();
@@ -99,22 +90,6 @@ export function createBot({ token, adminIds = [], appUrl, log = console }) {
       if (args[0] !== 'conferma') return sendMessage(chatId, '⚠️ Questo elimina definitivamente TUTTE le squadre e TUTTI i tornei, tabelloni, risultati e punti di prova. Restano giocatori e ranking.\nPer procedere scrivi: /azzera conferma');
       const r = await core.resetSeason(from);
       return sendMessage(chatId, `🧹 Eliminati ${r.teams} squadre e ${r.tournaments} tornei. Il gioco riparte da zero: i prossimi tabelloni arrivano dai file in data/.`);
-    }
-    if (cmd === '/reset') { // elimina la TUA squadra (collaudo): alla prossima apertura rivedi l'iscrizione
-      const r = await core.deleteTeam(from);
-      await core.audit(from, 'bot:reset', r);
-      return sendMessage(chatId, r.removed ? '🧹 La tua squadra è stata eliminata. Riapri il Mini App per rifare l\'iscrizione.' : 'Non hai ancora una squadra.', { openApp: Boolean(r.removed) });
-    }
-    if (cmd === '/demo') {
-      if (args[0] === 'off') {
-        const r = await core.removeDemoTeams();
-        await core.audit(from, 'bot:demo-off', r);
-        return sendMessage(chatId, `🧹 Squadre fittizie eliminate: ${r.removed}.`);
-      }
-      await sendMessage(chatId, '⏳ Creo le squadre fittizie…');
-      const r = await core.seedDemoTeams({ count: 20 });
-      await core.audit(from, 'bot:demo', r);
-      return sendMessage(chatId, `✅ ${r.teams} squadre fittizie create.\nSettimana ${r.lastWeek}: ${r.lastWeekPicks} scelte (bloccate, con punti).\nSettimana ${r.thisWeek}: ${r.thisWeekPicks} scelte casuali.${r.importedDraws ? '\nImportati i partecipanti della settimana scorsa (quota API usata).' : ''}\nPer eliminarle: /demo off`);
     }
     if (cmd === '/ricalcola') {
       await core.recomputePoints();

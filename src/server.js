@@ -5,10 +5,8 @@ import crypto from 'node:crypto';
 import { fileURLToPath } from 'node:url';
 import { openDb } from './db.js';
 import { createCore, AppError } from './core.js';
-import { createApiClient } from './apiClient.js';
 import { createBot } from './bot.js';
 import { createMockProvider } from './providers/mock.js';
-import { sportsApi365Provider } from './providers/sportsapi365.js';
 import { createManualProvider } from './providers/manual.js';
 import { syncManualData } from './syncData.js';
 import { validateInitData, teamNameFor } from './telegramAuth.js';
@@ -27,12 +25,10 @@ export function loadConfig(env = process.env) {
     publicUrl: (env.PUBLIC_URL || '').replace(/\/$/, ''),
     databaseUrl: env.DATABASE_URL || '',
     sqlitePath: env.SQLITE_PATH || ':memory:',
-    mockApi: env.MOCK_API === '1', // mai implicito: senza chiave API si usa il provider manuale
+    mockApi: env.MOCK_API === '1', // solo sviluppo e test; in produzione il provider e' sempre quello manuale
     // Solo sviluppo: accetta l'header X-Dev-User al posto dell'initData firmato.
     devAuth: env.DEV_AUTH === '1' && !prod,
     fakeNow: env.FAKE_NOW || '',
-    testWindowOpen: env.TEST_WINDOW_OPEN === '1',
-    apiLimit: Number(env.API_MONTHLY_LIMIT || 150),
     webhookSecret: env.WEBHOOK_SECRET || (env.BOT_TOKEN ? crypto.createHash('sha256').update(env.BOT_TOKEN).digest('hex').slice(0, 32) : 'dev'),
     allowCaptainInRoster: env.ALLOW_CAPTAIN_IN_ROSTER === '1',
   };
@@ -42,9 +38,8 @@ export async function createApp(config = loadConfig(), overrides = {}) {
   const clock = overrides.clock ?? (config.fakeNow ? () => new Date(config.fakeNow) : () => new Date());
   const db = overrides.db ?? (await openDb({ databaseUrl: config.databaseUrl, sqlitePath: config.sqlitePath }));
   const bot = overrides.bot ?? createBot({ token: config.botToken, adminIds: config.adminIds, appUrl: config.publicUrl });
-  const api = createApiClient({ db, clock, notifyAdmins: bot.notifyAdmins, limit: config.apiLimit, ...(overrides.apiOptions ?? {}) });
-  const provider = overrides.provider ?? (config.mockApi ? createMockProvider() : process.env.DATA_PROVIDER === 'sportsapi365' && process.env.SPORTSAPI365_KEY ? sportsApi365Provider : createManualProvider());
-  const core = createCore({ db, provider, api, bot, clock, config });
+  const provider = overrides.provider ?? (config.mockApi ? createMockProvider() : createManualProvider());
+  const core = createCore({ db, provider, bot, clock, config });
   if (provider.name === 'manual') { // dopo /azzera i tornei dei file dati (calendario, tabelloni) rientrano subito
     const resetSeason = core.resetSeason;
     core.resetSeason = async (actor) => { const r = await resetSeason(actor); await syncManualData({ core, db, bot }); return r; };
@@ -197,7 +192,7 @@ export async function createApp(config = loadConfig(), overrides = {}) {
     await db.close();
   }
 
-  return { server, core, db, bot, api, start, stop, config };
+  return { server, core, db, bot, start, stop, config };
 }
 
 function send(res, status, body) {
