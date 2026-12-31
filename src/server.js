@@ -9,6 +9,7 @@ import { createApiClient } from './apiClient.js';
 import { createBot } from './bot.js';
 import { createMockProvider } from './providers/mock.js';
 import { sportsApi365Provider } from './providers/sportsapi365.js';
+import { createManualProvider } from './providers/manual.js';
 import { validateInitData, teamNameFor } from './telegramAuth.js';
 import { seedDemo } from './demo.js';
 
@@ -41,7 +42,7 @@ export async function createApp(config = loadConfig(), overrides = {}) {
   const db = overrides.db ?? (await openDb({ databaseUrl: config.databaseUrl, sqlitePath: config.sqlitePath }));
   const bot = overrides.bot ?? createBot({ token: config.botToken, adminIds: config.adminIds, appUrl: config.publicUrl });
   const api = createApiClient({ db, clock, notifyAdmins: bot.notifyAdmins, limit: config.apiLimit, ...(overrides.apiOptions ?? {}) });
-  const provider = overrides.provider ?? (config.mockApi ? createMockProvider() : sportsApi365Provider);
+  const provider = overrides.provider ?? (config.mockApi ? createMockProvider() : process.env.DATA_PROVIDER === 'sportsapi365' ? sportsApi365Provider : createManualProvider());
   const core = createCore({ db, provider, api, bot, clock, config });
 
   async function authenticate(req) {
@@ -211,6 +212,6 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
   const app = await createApp();
   if (process.env.DEMO_SEED === '1' && !app.config.prod) await seedDemo(app.core, app.db, new Date(process.env.FAKE_NOW || Date.now()));
   const port = await app.start();
-  console.log(`upst-fantachallenger in ascolto su :${port} (provider: ${app.config.mockApi ? 'MOCK' : 'SportsAPI365'}, db: ${app.config.databaseUrl ? 'postgres' : 'sqlite'})`);
+  console.log(`upst-fantachallenger in ascolto su :${port} (provider: ${app.provider?.name ?? (app.config.mockApi ? 'MOCK' : 'manual')}, db: ${app.config.databaseUrl ? 'postgres' : 'sqlite'})`);
   for (const sig of ['SIGTERM', 'SIGINT']) process.on(sig, () => app.stop().then(() => process.exit(0)));
 }

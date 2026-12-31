@@ -2,7 +2,7 @@
 
 Fantasy game gratuito sui tornei ATP Challenger, come **Telegram Mini App**. Ogni settimana si pronostica un giocatore per ogni torneo in corso; i punti dipendono da quanto arriva lontano.
 
-Stack: Node 22 senza framework (backend HTTP + job schedulati), PostgreSQL, frontend vanilla in italiano, deploy su Railway, dati da SportsAPI365.
+Stack: Node 22 senza framework (backend HTTP + job schedulati), PostgreSQL, frontend vanilla in italiano, deploy su Railway, dati settimanali da file JSON (`data/`, provider manuale) oppure da SportsAPI365 con `DATA_PROVIDER=sportsapi365`.
 
 ## Regolamento
 
@@ -25,7 +25,7 @@ npm test      # test su regole, fuso orario, HMAC, flusso settimanale, quota API
 ## Deploy su Railway
 
 1. Nuovo progetto da questo repo, con il plugin **PostgreSQL** (imposta `DATABASE_URL`).
-2. Imposta le variabili di `.env.example`: `BOT_TOKEN`, `PUBLIC_URL`, `ADMIN_TELEGRAM_IDS`, `SPORTSAPI365_*`.
+2. Imposta le variabili di `.env.example`: `BOT_TOKEN`, `PUBLIC_URL`, `ADMIN_TELEGRAM_IDS` (e `SPORTSAPI365_*` solo con `DATA_PROVIDER=sportsapi365`).
 3. All'avvio il bot registra webhook e pulsante Mini App; le tabelle si creano da sole.
 4. Primo avvio: `/import ranking` importa la classifica ATP.
 5. Il deploy parte quando cambia una variabile (es. `DEPLOY_REV`); non c'è auto-deploy dal push.

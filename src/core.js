@@ -1,6 +1,7 @@
 import {
   POOL_SIZE, CAPTAIN_WEEKS, isCaptainEligible, validatePicks, pointsFor, withPositions,
 } from '../shared/rules.js';
+import { slug as nameSlug } from './providers/manual.js';
 import { addDays, dayOfWeekOf, mondayOf, romeParts, romeToUtc, windowOf, windowState } from './time.js';
 import { QuotaExhaustedError } from './apiClient.js';
 import { buildXlsx, colName, STYLE } from './xlsx.js';
@@ -730,6 +731,7 @@ export function createCore({ db, provider, api, bot, clock, config = {} }) {
       if (!r.hasMore || all.filter((p) => p.rank <= POOL_SIZE).length >= POOL_SIZE) break;
     }
     const top = all.filter((p) => p.rank >= 1 && p.rank <= POOL_SIZE).sort((a, b) => a.rank - b.rank);
+    if (provider.name === 'manual') { const canon = await nameIndex(); for (const p of top) p.id = canon(p.name, p.id); }
     if (top.length === 0) throw new Error('Ranking vuoto: import annullato');
     await db.tx(async (t) => {
       for (const p of top) await upsertPlayer(t, p);
@@ -758,8 +760,26 @@ export function createCore({ db, provider, api, bot, clock, config = {} }) {
     );
   }
 
+  /**
+   * Provider manuale: gli id sono slug del nome. Se in DB esiste gia' un giocatore con lo stesso nome (es. dal vecchio
+   * import SportsAPI365) si riusa il suo id, cosi' ranking, capitani e punti restano coerenti.
+   */
+  async function nameIndex() {
+    const rows = await db.all('SELECT id, name FROM players');
+    const m = new Map();
+    for (const r of rows) if (!m.has(nameSlug(r.name))) m.set(nameSlug(r.name), r.id);
+    return (name, fallback) => (name ? m.get(nameSlug(name)) ?? fallback : fallback);
+  }
+
   async function importDraws(weekStart) {
     const tournaments = await provider.fetchWeekDraws(weekStart, api);
+    if (provider.name === 'manual') {
+      const canon = await nameIndex();
+      for (const tr of tournaments) {
+        for (const p of tr.draw) p.id = canon(p.name, p.id);
+        for (const round of tr.bracket ?? []) for (const m of round.matches) for (const x of [m.p1, m.p2]) if (x.id) x.id = canon(x.name, x.id);
+      }
+    }
     await db.tx(async (t) => {
       for (const tr of tournaments) {
         await t.run(
@@ -787,6 +807,10 @@ export function createCore({ db, provider, api, bot, clock, config = {} }) {
     if (onlyIncomplete && rows.length > 0 && rows.every((r) => done(r.id))) return { week: weekStart, tournaments: 0, concluded: 0, skipped: 'tutti chiusi' };
     let fetched = await provider.fetchWeekResults(weekStart, rows.filter((r) => !onlyIncomplete || !done(r.id)), api);
     if (onlyIncomplete) fetched = fetched.filter((r) => !done(r.tournamentId));
+    if (provider.name === 'manual') {
+      const canon = await nameIndex();
+      for (const r of fetched) for (const x of r.results) x.playerId = canon(x.name, x.playerId);
+    }
     const nameOf = new Map(rows.map((r) => [r.id, r.name]));
     const anomalies = [];
     await db.tx(async (t) => {
@@ -828,7 +852,7 @@ export function createCore({ db, provider, api, bot, clock, config = {} }) {
    */
   async function reconcileProvider() {
     const meta = await db.get(`SELECT v FROM meta WHERE k = 'data_provider'`);
-    const mockish = (await db.get(`SELECT COUNT(*) AS n FROM players WHERE id LIKE 'p%'`)).n > 0; // id fittizi: p1, p2...
+    const mockish = (await db.get(`SELECT COUNT(*) AS n FROM players WHERE id >= 'p0' AND id < 'p:'`)).n > 0; // id fittizi: p1, p2...
     const stored = meta?.v ?? (mockish ? 'mock' : null);
     const current = provider.name;
     let purged = false;
