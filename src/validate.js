@@ -1,5 +1,5 @@
 // Controlli sui file dati del provider manuale. `errors` blocca l'import, `warnings` va solo segnalato.
-import { slug } from './providers/manual.js';
+import { nameKey as slug } from './providers/manual.js';
 
 const isBye = (p) => String(p?.name ?? '').toUpperCase() === 'BYE';
 

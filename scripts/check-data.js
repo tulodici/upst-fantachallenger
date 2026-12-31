@@ -1,7 +1,7 @@
 // npm run check: valida i file di data/ senza toccare il DB (da lanciare prima del commit).
 import { readFile, readdir } from 'node:fs/promises';
 import path from 'node:path';
-import { slug } from '../src/providers/manual.js';
+import { nameKey as slug } from '../src/providers/manual.js';
 import { validateRanking, validateDraws, validateResults } from '../src/validate.js';
 
 const dir = process.env.DATA_DIR || path.resolve('data');

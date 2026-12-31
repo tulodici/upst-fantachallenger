@@ -1,7 +1,7 @@
 import {
   POOL_SIZE, CAPTAIN_WEEKS, isCaptainEligible, validatePicks, pointsFor, withPositions,
 } from '../shared/rules.js';
-import { slug as nameSlug } from './providers/manual.js';
+import { nameKey } from './providers/manual.js';
 import { addDays, dayOfWeekOf, mondayOf, romeParts, romeToUtc, windowOf, windowState } from './time.js';
 import { QuotaExhaustedError } from './apiClient.js';
 import { buildXlsx, colName, STYLE } from './xlsx.js';
@@ -782,8 +782,8 @@ export function createCore({ db, provider, api, bot, clock, config = {} }) {
   async function nameIndex() {
     const rows = await db.all('SELECT id, name FROM players');
     const m = new Map();
-    for (const r of rows) if (!m.has(nameSlug(r.name))) m.set(nameSlug(r.name), r.id);
-    return (name, fallback) => (name ? m.get(nameSlug(name)) ?? fallback : fallback);
+    for (const r of rows) if (!m.has(nameKey(r.name))) m.set(nameKey(r.name), r.id);
+    return (name, fallback) => (name ? m.get(nameKey(name)) ?? fallback : fallback);
   }
 
   async function importDraws(weekStart) {
@@ -795,6 +795,9 @@ export function createCore({ db, provider, api, bot, clock, config = {} }) {
         for (const round of tr.bracket ?? []) for (const m of round.matches) for (const x of [m.p1, m.p2]) if (x.id) x.id = canon(x.name, x.id);
       }
     }
+    // Giocatori che c'erano nel tabellone e ora non ci sono piu' (ritiri): servono per avvisare chi li aveva scelti.
+    const ids = tournaments.map((tr) => tr.id);
+    const prior = ids.length ? await db.all(`SELECT d.tournament_id, d.player_id, p.name, t.name AS tournament FROM draw_entries d JOIN players p ON p.id = d.player_id JOIN tournaments t ON t.id = d.tournament_id WHERE d.tournament_id IN (${ids.map(() => '?').join(',')})`, ids) : [];
     await db.tx(async (t) => {
       for (const tr of tournaments) {
         await t.run(
@@ -810,7 +813,17 @@ export function createCore({ db, provider, api, bot, clock, config = {} }) {
         }
       }
     });
-    return { week: weekStart, tournaments: tournaments.length };
+    const stillIn = new Set(tournaments.flatMap((tr) => tr.draw.map((p) => `${tr.id}|${p.id}`)));
+    const gone = prior.filter((r) => !stillIn.has(`${r.tournament_id}|${r.player_id}`));
+    const withdrawn = [];
+    if (gone.length) {
+      const rows = await db.all('SELECT u.telegram_id, r.player_ids FROM rosters r JOIN users u ON u.id = r.user_id WHERE r.week_start = ?', [weekStart]);
+      for (const u of rows) {
+        const picked = new Set(JSON.parse(u.player_ids));
+        for (const g of gone) if (picked.has(g.player_id)) withdrawn.push({ telegramId: u.telegram_id, player: g.name, tournament: g.tournament });
+      }
+    }
+    return { week: weekStart, tournaments: tournaments.length, removedPlayers: gone.length, withdrawn };
   }
 
   /** RL-26/RL-27: `onlyIncomplete` per il ricalcolo del martedi' (solo tornei non ancora conclusi). */
@@ -936,6 +949,19 @@ export function createCore({ db, provider, api, bot, clock, config = {} }) {
       return out;
     },
     recheck: async (key) => importResults(key, { onlyIncomplete: true }),
+    // Controllo dati (provider manuale): avvisa gli admin se mancano tabelloni (draws:<lunedi>) o risultati (results:<lunedi>).
+    datacheck: async (key) => {
+      const [kind, week] = key.split(':');
+      const rows = await db.all(
+        `SELECT t.name, t.status, (SELECT COUNT(*) FROM draw_entries d WHERE d.tournament_id = t.id) AS entries
+           FROM tournaments t WHERE t.week_start = ? AND t.status <> 'cancelled' ORDER BY t.name`, [week]);
+      const missing = kind === 'draws' ? rows.filter((r) => r.entries === 0) : rows.filter((r) => r.status !== 'concluded');
+      if (missing.length) {
+        const what = kind === 'draws' ? 'senza tabellone (nessun partecipante)' : 'senza risultato definitivo';
+        await bot.notifyAdmins(`⚠️ Settimana ${week}: ${missing.length} tornei ${what}: ${missing.map((r) => r.name).join(', ')}.\nCarica i dati in data/ e fai il deploy.`);
+      }
+      return { week, kind, tournaments: rows.length, missing: missing.length };
+    },
     reminder: async () => sendReminders(),
     close: async (key) => {
       const s = await snapshotWeek(key);
@@ -960,6 +986,11 @@ export function createCore({ db, provider, api, bot, clock, config = {} }) {
     }
     if (now >= romeToUtc(addDays(W, 0), 18) && now < windowOf(W).closes) due.push(['reminder', W]);
     if (at(1, 8)) due.push(['recheck', prev]);
+    if (provider.name === 'manual') {
+      if (dow === 7 && at(6, 20)) due.push(['datacheck', `draws:${addDays(W, 7)}`]);
+      if (at(0, 8)) due.push(['datacheck', `draws:${W}`]);
+      if (at(1, 8)) due.push(['datacheck', `results:${prev}`]);
+    }
     if (at(1, 15)) due.push(['close', W]);
     return due;
   }

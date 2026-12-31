@@ -3,7 +3,7 @@
 import { readFile, readdir } from 'node:fs/promises';
 import { createHash } from 'node:crypto';
 import path from 'node:path';
-import { slug } from './providers/manual.js';
+import { nameKey as slug } from './providers/manual.js';
 import { validateRanking, validateDraws, validateResults } from './validate.js';
 
 const hashOf = (text) => createHash('sha256').update(text).digest('hex');
@@ -54,6 +54,11 @@ export async function syncManualData({ core, db, bot, dir = process.env.DATA_DIR
       return `• ${t.name}: ${real.length} giocatori, ${seeds} teste di serie, ${q} qualificati`;
     });
     report.push(`✅ Tabelloni settimana ${week}: ${r.tournaments} tornei`, ...lines, ...flag(v));
+    if (r.removedPlayers) report.push(`⚠️ ${r.removedPlayers} giocatori non più nei tabelloni (ritiri o cambi): ${r.withdrawn.length} scelte da correggere`);
+    for (const w of r.withdrawn ?? []) {
+      if (String(w.telegramId).startsWith('demo-')) continue;
+      await bot.sendMessage?.(w.telegramId, `⚠️ ${w.player} non è più nel tabellone di ${w.tournament} (ritiro o cambio). Apri l'app e cambia la scelta entro martedì alle 15:00.`, { openApp: true });
+    }
   }
 
   // risultati

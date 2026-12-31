@@ -135,3 +135,50 @@ test('calendario senza tabelloni: i tornei compaiono "in programma" e il tabello
   assert.equal(next.tournaments[0].status, 'scheduled');
   assert.equal(next.tournaments[0].participants.length, 0);
 });
+
+test('ritiro: chi aveva scelto un giocatore uscito dal tabellone viene avvisato', async () => {
+  const dir = await mkdtemp(path.join(tmpdir(), 'fc-wd-'));
+  await mkdir(path.join(dir, 'draws'));
+  const names = Array.from({ length: 900 }, (_, i) => `Gioc Num${i}`);
+  await writeFile(path.join(dir, 'ranking.json'), JSON.stringify({ asOf: 'x', players: names.map((name, i) => ({ name, country: 'ITA', rank: i + 1 })) }));
+  const mk = (from, skip) => names.slice(from, from + 33).filter((n) => n !== skip).slice(0, 32).map((name, i) => ({ name, country: 'ITA', seed: i < 8 ? i + 1 : null }));
+  const put = (draw) => writeFile(path.join(dir, 'draws', '2027-01-04.json'), JSON.stringify({ tournaments: [{ id: 't1', name: 'Canberra', draw }] }));
+  await put(mk(100));
+  const t = await makeCore({ provider: createManualProvider({ dir }), startAt: romeToUtc('2027-01-04', 10, 0) });
+  const msgs = [];
+  const bot = { notifyAdmins: async (x) => t.sent.push({ admin: true, text: x }), sendMessage: async (id, text) => { msgs.push({ id, text }); return true; } };
+  await syncManualData({ core: t.core, db: t.db, bot, dir });
+  await t.core.importRanking({ asWeek: '2026-12-28' }); // riferimento della settimana precedente (RT-06)
+  const id = async (n) => (await t.db.get('SELECT id FROM players WHERE name = ?', [n])).id;
+  await t.core.register({ telegramId: '55', teamName: 'Team', captainId: await id('Gioc Num300') });
+  const user = await t.core.findUser('55');
+  await t.core.saveRoster(user, [await id('Gioc Num120')]);
+  await put(mk(100, 'Gioc Num120'));
+  const rep = (await syncManualData({ core: t.core, db: t.db, bot, dir })).join('\n');
+  assert.match(rep, /1 scelte da correggere/);
+  assert.equal(msgs.length, 1);
+  assert.match(msgs[0].text, /Gioc Num120 non è più nel tabellone di Canberra/);
+});
+
+test('datacheck: avvisa solo se mancano tabelloni o risultati', async () => {
+  const t = await makeCore({ provider: createManualProvider({ dir: await dataDir() }), startAt: romeToUtc('2026-12-28', 9, 0) });
+  await t.core.importRanking({ asWeek: '2026-12-28' });
+  await t.db.run("INSERT INTO tournaments (id, name, week_start, status, updated_at) VALUES ('v','Vuoto','2027-01-04','scheduled','x')");
+  assert.equal((await t.core.runJob('datacheck', 'draws:2027-01-04', { force: true })).out.missing, 1);
+  assert.ok(t.sent.some((m) => /senza tabellone/.test(m.text) && /Vuoto/.test(m.text)));
+  t.sent.length = 0;
+  await t.core.importDraws('2026-12-28');
+  assert.equal((await t.core.runJob('datacheck', 'draws:2026-12-28', { force: true })).out.missing, 0);
+  assert.equal(t.sent.length, 0);
+  assert.equal((await t.core.runJob('datacheck', 'results:2026-12-28', { force: true })).out.missing, 1); // torneo non concluso
+});
+
+test('nomi: "Soon-Woo Kwon" e "Soonwoo Kwon" sono lo stesso giocatore', async () => {
+  const dir = await dataDir();
+  await writeFile(path.join(dir, 'ranking.json'), JSON.stringify({ players: [{ name: 'Soonwoo Kwon', country: 'KOR', rank: 140 }] }));
+  await writeFile(path.join(dir, 'draws', '2026-12-28.json'), JSON.stringify({ tournaments: [{ id: 'a', name: 'A', draw: [{ name: 'Soon-Woo Kwon', seed: 1 }, { name: 'Zed' }] }] }));
+  const t = await makeCore({ provider: createManualProvider({ dir }), startAt: romeToUtc('2026-12-28', 9, 0) });
+  await t.core.importRanking({ asWeek: '2026-12-28' });
+  await t.core.importDraws('2026-12-28');
+  assert.equal((await t.db.get("SELECT COUNT(*) AS n FROM players WHERE name LIKE '%Kwon%'")).n, 1);
+});

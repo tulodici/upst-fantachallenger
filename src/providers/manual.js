@@ -13,7 +13,9 @@ import { readFile } from 'node:fs/promises';
 import path from 'node:path';
 
 export const slug = (name) => String(name).normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
-const norm = (s) => slug(s);
+/** Chiave di confronto dei nomi: ignora accenti, maiuscole, spazi e trattini ("Soon-Woo Kwon" = "Soonwoo Kwon"). */
+export const nameKey = (s) => String(s ?? '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]/g, '');
+const norm = nameKey;
 
 const playerId = (p) => (p.id != null ? String(p.id) : slug(p.name));
 
@@ -56,7 +58,7 @@ export function createManualProvider({ dir = process.env.DATA_DIR || path.resolv
 
     async fetchWeekDraws(weekStart) {
       const data = await readJson(path.join(dir, 'draws', `${weekStart}.json`));
-      if (!data) throw new Error(`data/draws/${weekStart}.json mancante`);
+      if (!data) return []; // nessun file: settimana senza tornei noti (il controllo `datacheck` avvisa se servono)
       return data.tournaments.map((t) => {
         const list = t.draw.filter((p) => p.name && String(p.name).toUpperCase() !== 'BYE');
         return {
