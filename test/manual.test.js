@@ -109,3 +109,16 @@ test('sync: dati validi importati una sola volta, con riepilogo agli admin', asy
   assert.equal((await t.db.get('SELECT COUNT(*) AS n FROM tournaments')).n, 1);
   assert.equal((await syncManualData({ core: t.core, db: t.db, bot, dir })).length, 0);
 });
+
+test('resetSeason: elimina squadre e tornei ma conserva giocatori e ranking', async () => {
+  const t = await makeCore({ provider: createManualProvider({ dir: await dataDir() }), startAt: romeToUtc('2026-12-28', 9, 0) });
+  await t.core.importRanking({ asWeek: '2026-12-28' });
+  await t.core.importDraws('2026-12-28');
+  await t.db.run("INSERT INTO meta (k, v) VALUES ('manual:draws:2026-12-28', 'x')");
+  const r = await t.core.resetSeason('admin');
+  assert.equal(r.tournaments, 1);
+  for (const table of ['tournaments', 'draw_entries', 'tournament_brackets', 'users']) assert.equal((await t.db.get(`SELECT COUNT(*) AS n FROM ${table}`)).n, 0, table);
+  assert.equal((await t.db.get('SELECT COUNT(*) AS n FROM players')).n, 8);
+  assert.equal((await t.db.get('SELECT COUNT(*) AS n FROM rankings')).n, 8);
+  assert.equal((await t.db.get("SELECT COUNT(*) AS n FROM meta WHERE k LIKE 'manual:%'")).n, 0);
+});

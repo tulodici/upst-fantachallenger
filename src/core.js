@@ -481,6 +481,21 @@ export function createCore({ db, provider, api, bot, clock, config = {} }) {
     return { removed: n };
   }
 
+  /**
+   * Lancio: elimina squadre E tutta la stagione di prova (tornei, tabelloni, risultati, snapshot, job).
+   * Restano giocatori e ranking. I marcatori dei file dati vengono azzerati: il prossimo avvio reimporta i file validi.
+   */
+  async function resetSeason(actor) {
+    const teams = await deleteAllTeams(actor);
+    const before = (await db.get('SELECT COUNT(*) AS n FROM tournaments')).n;
+    await db.tx(async (t) => {
+      for (const table of ['points', 'roster_snapshots', 'snapshot_weeks', 'rosters', 'captain_terms', 'users', 'tournament_results', 'draw_entries', 'tournament_brackets', 'tournaments', 'job_runs']) await t.run(`DELETE FROM ${table}`);
+      await t.run(`DELETE FROM meta WHERE k LIKE 'manual:draws:%' OR k LIKE 'manual:results:%'`);
+    });
+    await audit(actor, 'admin:reset-season', { teams: teams.removed, tournaments: before });
+    return { teams: teams.removed, tournaments: before };
+  }
+
   // ---------------------------------------------------------------- squadre fittizie per il collaudo (/demo)
 
   const DEMO_PREFIX = 'demo-';
@@ -1043,6 +1058,6 @@ export function createCore({ db, provider, api, bot, clock, config = {} }) {
     recomputePoints, standings, completedTournaments, inProgressTournaments, nextWeekTournaments,
     resetQuota: async (actor) => { const r = await api.reset(); await audit(actor, 'admin:quota-reset', r); return r; },
     importRanking, importDraws, importResults, sendReminders, dueJobs, runJob, defaultKey, tick,
-    adminSetResults, adminStatus, adminPicksReport, seedDemoTeams, removeDemoTeams, deleteTeam, deleteAllTeams, changeCaptain, audit, windowPayload, dayOfWeekOf, reconcileProvider,
+    adminSetResults, adminStatus, adminPicksReport, seedDemoTeams, removeDemoTeams, deleteTeam, deleteAllTeams, resetSeason, changeCaptain, audit, windowPayload, dayOfWeekOf, reconcileProvider,
   };
 }

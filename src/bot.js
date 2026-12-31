@@ -95,6 +95,11 @@ export function createBot({ token, adminIds = [], appUrl, log = console }) {
       const r = await core.deleteAllTeams(from);
       return sendMessage(chatId, `🧹 Eliminate ${r.removed} squadre. Ogni utente dovrà iscriversi di nuovo.`);
     }
+    if (cmd === '/azzera') { // lancio: squadre + tornei, tabelloni e risultati di prova; restano giocatori e ranking
+      if (args[0] !== 'conferma') return sendMessage(chatId, '⚠️ Questo elimina definitivamente TUTTE le squadre e TUTTI i tornei, tabelloni, risultati e punti di prova. Restano giocatori e ranking.\nPer procedere scrivi: /azzera conferma');
+      const r = await core.resetSeason(from);
+      return sendMessage(chatId, `🧹 Eliminati ${r.teams} squadre e ${r.tournaments} tornei. Il gioco riparte da zero: i prossimi tabelloni arrivano dai file in data/.`);
+    }
     if (cmd === '/reset') { // elimina la TUA squadra (collaudo): alla prossima apertura rivedi l'iscrizione
       const r = await core.deleteTeam(from);
       await core.audit(from, 'bot:reset', r);
