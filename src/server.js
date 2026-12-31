@@ -27,7 +27,7 @@ export function loadConfig(env = process.env) {
     publicUrl: (env.PUBLIC_URL || '').replace(/\/$/, ''),
     databaseUrl: env.DATABASE_URL || '',
     sqlitePath: env.SQLITE_PATH || ':memory:',
-    mockApi: env.MOCK_API === '1' || !env.SPORTSAPI365_KEY,
+    mockApi: env.MOCK_API === '1', // mai implicito: senza chiave API si usa il provider manuale
     // Solo sviluppo: accetta l'header X-Dev-User al posto dell'initData firmato.
     devAuth: env.DEV_AUTH === '1' && !prod,
     fakeNow: env.FAKE_NOW || '',
@@ -43,7 +43,7 @@ export async function createApp(config = loadConfig(), overrides = {}) {
   const db = overrides.db ?? (await openDb({ databaseUrl: config.databaseUrl, sqlitePath: config.sqlitePath }));
   const bot = overrides.bot ?? createBot({ token: config.botToken, adminIds: config.adminIds, appUrl: config.publicUrl });
   const api = createApiClient({ db, clock, notifyAdmins: bot.notifyAdmins, limit: config.apiLimit, ...(overrides.apiOptions ?? {}) });
-  const provider = overrides.provider ?? (config.mockApi ? createMockProvider() : process.env.DATA_PROVIDER === 'sportsapi365' ? sportsApi365Provider : createManualProvider());
+  const provider = overrides.provider ?? (config.mockApi ? createMockProvider() : process.env.DATA_PROVIDER === 'sportsapi365' && process.env.SPORTSAPI365_KEY ? sportsApi365Provider : createManualProvider());
   const core = createCore({ db, provider, api, bot, clock, config });
   if (provider.name === 'manual') { // dopo /azzera i tornei dei file dati (calendario, tabelloni) rientrano subito
     const resetSeason = core.resetSeason;
@@ -147,12 +147,14 @@ export async function createApp(config = loadConfig(), overrides = {}) {
   }
 
   async function serveStatic(res, p) {
-    let rel = decodeURIComponent(p);
+    let rel;
+    try { rel = decodeURIComponent(p); } catch { return send(res, 400, { error: 'bad request' }); }
     if (rel === '/') rel = '/index.html';
     if (rel === '/privacy') rel = '/privacy.html';
-    const base = rel.startsWith('/shared/') ? ROOT : path.join(ROOT, 'public');
-    const file = path.normalize(path.join(base, rel));
-    if (!file.startsWith(base + path.sep) && file !== base) return send(res, 403, { error: 'forbidden' });
+    const shared = rel.startsWith('/shared/');
+    const base = path.join(ROOT, shared ? 'shared' : 'public');
+    const file = path.normalize(path.join(base, shared ? rel.slice('/shared'.length) : rel));
+    if (rel.includes('\0') || !file.startsWith(base + path.sep)) return send(res, 403, { error: 'forbidden' });
     try {
       const data = await fs.readFile(file);
       res.writeHead(200, { 'content-type': MIME[path.extname(file)] ?? 'application/octet-stream', 'cache-control': 'no-cache' });

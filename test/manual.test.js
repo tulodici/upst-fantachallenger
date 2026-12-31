@@ -182,3 +182,31 @@ test('nomi: "Soon-Woo Kwon" e "Soonwoo Kwon" sono lo stesso giocatore', async ()
   await t.core.importDraws('2026-12-28');
   assert.equal((await t.db.get("SELECT COUNT(*) AS n FROM players WHERE name LIKE '%Kwon%'")).n, 1);
 });
+
+test('server: nessun accesso a file fuori da public/ e shared/; senza chiave API non si usa il provider finto', async () => {
+  const { createApp, loadConfig } = await import('../src/server.js');
+  assert.equal(loadConfig({ BOT_TOKEN: '1:T' }).mockApi, false);
+  const app = await createApp({ ...loadConfig({ BOT_TOKEN: '1:T', PORT: '0' }), port: 0 }, { noScheduler: true, noSync: true });
+  const port = await app.start();
+  try {
+    for (const u of ['/shared/..%2fpackage.json', '/shared/..%2fsrc%2fdb.js', '/..%2fpackage.json', '/%2e%2e/package.json']) {
+      const r = await fetch(`http://127.0.0.1:${port}${u}`);
+      assert.notEqual(r.status, 200, u);
+    }
+    assert.equal((await fetch(`http://127.0.0.1:${port}/shared/rules.js`)).status, 200);
+    assert.equal((await fetch(`http://127.0.0.1:${port}/`)).status, 200);
+  } finally { await app.stop(); }
+});
+
+test('sync: un JSON malformato non blocca gli altri file', async () => {
+  const fs = await import('node:fs/promises'); const os = await import('node:os'); const path = await import('node:path');
+  const { syncManualData } = await import('../src/syncData.js');
+  const dir = await fs.mkdtemp(path.join(os.tmpdir(), 'fc-'));
+  await fs.mkdir(path.join(dir, 'draws'));
+  await fs.writeFile(path.join(dir, 'ranking.json'), '{ rotto');
+  await fs.writeFile(path.join(dir, 'draws', '2027-01-04.json'), '{"tournaments": []}');
+  const msgs = [];
+  const r = await syncManualData({ core: { importDraws: async () => ({ tournaments: 0 }), importRanking: async () => ({}), defaultKey: () => 'x' }, db: { get: async () => null, run: async () => ({}) }, bot: { notifyAdmins: async (m) => msgs.push(m) }, dir });
+  assert.ok(r.some((l) => /ranking\.json: JSON non valido/.test(l)));
+  assert.ok(r.some((l) => /Tabelloni 2027-01-04/.test(l)));
+});

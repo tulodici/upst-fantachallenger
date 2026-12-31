@@ -18,15 +18,16 @@ export async function syncManualData({ core, db, bot, dir = process.env.DATA_DIR
   const remember = (key, h) => db.run('INSERT INTO meta (k, v) VALUES (?, ?) ON CONFLICT (k) DO UPDATE SET v = excluded.v', [key, h]);
   const read = async (file) => { try { return await readFile(file, 'utf8'); } catch (e) { if (e.code === 'ENOENT') return null; throw e; } };
   const list = async (sub) => { try { return (await readdir(path.join(dir, sub))).filter((f) => f.endsWith('.json')).sort(); } catch { return []; } };
+  const parse = (text, label) => { try { return JSON.parse(text); } catch (e) { report.push(`❌ ${label}: JSON non valido (${String(e.message).slice(0, 80)}). File ignorato.`); return null; } };
   const flag = (r) => [...r.errors.map((e) => `❌ ${e}`), ...r.warnings.map((w) => `⚠️ ${w}`)];
 
   // ranking
   const rText = await read(path.join(dir, 'ranking.json'));
   let rankedNames = new Set();
   if (rText) {
-    const data = JSON.parse(rText);
-    rankedNames = new Set(data.players.map((p) => slug(p.name)));
-    const h = await changed('manual:ranking', rText);
+    const data = parse(rText, 'ranking.json');
+    if (data) rankedNames = new Set((data.players ?? []).map((p) => slug(p.name)));
+    const h = data ? await changed('manual:ranking', rText) : null;
     if (h) {
       const v = validateRanking(data);
       if (v.errors.length) report.push(`Ranking NON importato:`, ...flag(v));
@@ -39,7 +40,8 @@ export async function syncManualData({ core, db, bot, dir = process.env.DATA_DIR
   for (const f of await list('draws')) {
     const week = f.replace('.json', '');
     const text = await read(path.join(dir, 'draws', f));
-    const data = JSON.parse(text);
+    const data = parse(text, `draws/${f}`);
+    if (!data) continue;
     for (const t of data.tournaments ?? []) drawIds.set(String(t.id), new Set((t.draw ?? []).filter((p) => p.name).map((p) => slug(p.name))));
     const h = await changed(`manual:draws:${week}`, text);
     if (!h) continue;
@@ -67,7 +69,8 @@ export async function syncManualData({ core, db, bot, dir = process.env.DATA_DIR
     const text = await read(path.join(dir, 'results', f));
     const h = await changed(`manual:results:${week}`, text);
     if (!h) continue;
-    const data = JSON.parse(text);
+    const data = parse(text, `results/${f}`);
+    if (!data) continue;
     const v = validateResults(data, drawIds);
     if (v.errors.length) { report.push(`Risultati ${week} NON importati:`, ...flag(v)); continue; }
     const r = await core.importResults(week);

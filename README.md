@@ -6,7 +6,7 @@ Stack: Node 22 senza framework (backend HTTP + job schedulati), PostgreSQL, fron
 
 ## Regolamento
 
-1. **Scegli il Capitano.** Un giocatore fuori dalla top-200 ATP, in carica per 12 settimane dalla scelta (poi se ne sceglie un altro), con punti ×3.
+1. **Scegli il Capitano.** Un giocatore tra il 201° e il 1000° del ranking ATP, in carica per 12 settimane dalla scelta (poi se ne sceglie un altro), con punti ×3.
 2. **Ogni settimana scegli un giocatore per torneo** tra i partecipanti di ciascun Challenger in programma.
 3. **Bonus Underdog.** Un giocatore non testa di serie vale punti ×2 (non cumulabile con il Capitano).
 4. **Finestra di scelta.** Da lunedì 00:01 a martedì 15:00 (ora italiana); poi la rosa è congelata.
@@ -25,9 +25,9 @@ npm test      # test su regole, fuso orario, HMAC, flusso settimanale, quota API
 ## Deploy su Railway
 
 1. Nuovo progetto da questo repo, con il plugin **PostgreSQL** (imposta `DATABASE_URL`).
-2. Imposta le variabili di `.env.example`: `BOT_TOKEN`, `PUBLIC_URL`, `ADMIN_TELEGRAM_IDS` (e `SPORTSAPI365_*` solo con `DATA_PROVIDER=sportsapi365`).
+2. Imposta le variabili di `.env.example`: `BOT_TOKEN`, `PUBLIC_URL`, `ADMIN_TELEGRAM_IDS` (`SPORTSAPI365_*` solo con `DATA_PROVIDER=sportsapi365`).
 3. All'avvio il bot registra webhook e pulsante Mini App; le tabelle si creano da sole.
-4. Primo avvio: `/import ranking` importa la classifica ATP.
+4. Primo avvio: `data/ranking.json` viene importato da solo.
 5. Il deploy parte quando cambia una variabile (es. `DEPLOY_REV`); non c'è auto-deploy dal push.
 6. `TEST_WINDOW_OPEN=1` forza la finestra sempre aperta: **va rimossa prima del lancio**.
 
@@ -47,18 +47,20 @@ npm test      # test su regole, fuso orario, HMAC, flusso settimanale, quota API
 | `/azzera` | admin | Lancio: elimina squadre e tornei/risultati di prova (restano giocatori e ranking); chiede `/azzera conferma` |
 | `/svuota` | admin | Elimina TUTTE le squadre (lancio); chiede conferma con `/svuota conferma` |
 
-## Job e budget API
+## Dati e job
 
-Budget: **150 chiamate al mese**, allarme all'80%, blocco a quota esaurita. Consumo tipico: circa 15–20 chiamate a settimana.
+Il provider predefinito è **manuale**: classifica, tabelloni e risultati stanno in `data/` (formato e controlli in `data/README.md`). All'avvio l'app importa solo i file cambiati, li valida e manda agli admin un riepilogo. `npm run check` esegue gli stessi controlli in locale.
 
-| Quando (Europe/Rome) | Job | Chiamate |
+| Quando (Europe/Rome) | Job | Cosa fa |
 |---|---|---|
-| Domenica 08:00 | `draws` (settimana dopo) | 1 calendario + 1 per torneo |
-| Lunedì 12:00 | `results` (settimana prima) | 1 per torneo |
-| Lunedì 12:00 | `ranking` | 2 |
-| Martedì 08:00 | `recheck` (solo tornei aperti) | 0 – N |
-| Lunedì dalle 18:00 | `reminder` | 0 |
-| Martedì 15:00 | `close` (snapshot e punti) | 0 |
+| Domenica 08:00 | `draws` (settimana dopo) | importa i tabelloni da `data/draws/` |
+| Domenica 20:00, lunedì 08:00 | `datacheck` | avvisa gli admin se un torneo non ha tabellone |
+| Lunedì 12:00 | `results` (settimana prima) e `ranking` | importa risultati e classifica |
+| Lunedì dalle 18:00 | `reminder` | promemoria a chi ha la rosa incompleta |
+| Martedì 08:00 | `recheck`, `datacheck` | completa i risultati mancanti e avvisa se mancano |
+| Martedì 15:00 | `close` | snapshot delle rose e calcolo dei punti |
+
+I file vengono compilati ogni settimana da tre attività programmate (domenica sera, lunedì mattina, martedì mattina) che fanno commit, push e deploy. Con `DATA_PROVIDER=sportsapi365` si riattiva il vecchio provider API (budget di chiamate mensile, comando `/quota`).
 
 ## Struttura del codice
 
@@ -68,8 +70,9 @@ Budget: **150 chiamate al mese**, allarme all'80%, blocco a quota esaurita. Cons
 | Finestra lun 00:01 – mar 15:00, Europe/Rome | `src/time.js` |
 | Rose, partecipanti, punti, classifica, import, scheduler, report Excel | `src/core.js` |
 | Writer XLSX senza dipendenze | `src/xlsx.js` |
-| Budget API | `src/apiClient.js` |
-| Provider dati (reale e finto) | `src/providers/` |
+| Budget API (solo provider SportsAPI365) | `src/apiClient.js` |
+| Provider dati (manuale, SportsAPI365, finto per i test) | `src/providers/` |
+| Import dei file `data/`, controlli | `src/syncData.js`, `src/validate.js`, `scripts/check-data.js` |
 | Autenticazione initData Telegram (HMAC) | `src/telegramAuth.js` |
 | Bot e comandi | `src/bot.js` |
 | API REST, file statici, admin con audit log | `src/server.js` |
@@ -77,7 +80,7 @@ Budget: **150 chiamate al mese**, allarme all'80%, blocco a quota esaurita. Cons
 
 ## Da completare prima del lancio
 
-- Rimuovere `TEST_WINDOW_OPEN` e le squadre demo.
-- Revisionare `public/privacy.html` (è una bozza) e verificare la licenza SportsAPI365 per app pubblica.
+- Rimuovere la variabile `TEST_WINDOW_OPEN` e le squadre demo.
+- Compilare `public/privacy.html` (titolare e contatto: ora ci sono i segnaposto).
 - Definire stagione, premi e archivio.
 - Verificare un ciclo completo su PostgreSQL in staging (i test girano su SQLite).
