@@ -6,7 +6,7 @@ const isBye = (p) => String(p?.name ?? '').toUpperCase() === 'BYE';
 export function validateRanking(data) {
   const errors = []; const warnings = [];
   const players = data?.players ?? [];
-  if (players.length < 800) errors.push(`ranking: solo ${players.length} giocatori (attesi ~900)`);
+  if (players.length < 900) errors.push(`ranking: solo ${players.length} giocatori (attesi ~1000)`);
   const ranks = players.map((p) => p.rank);
   if (new Set(ranks).size !== ranks.length) warnings.push('ranking: posizioni ripetute');
   const names = players.map((p) => slug(p.name));
@@ -42,7 +42,7 @@ export function validateDraws(data, rankedNames = new Set()) {
       if (seedNums.length > 16) errors.push(`${tag}: troppe teste di serie (${seedNums.length})`);
     }
     const unknown = rankedNames.size ? real.filter((p) => !rankedNames.has(slug(p.name))).map((p) => p.name) : [];
-    if (unknown.length) warnings.push(`${tag}: ${unknown.length} non in ranking (top-900): ${unknown.slice(0, 6).join(', ')}${unknown.length > 6 ? '…' : ''}`);
+    if (unknown.length) warnings.push(`${tag}: ${unknown.length} non in ranking (top-1000): ${unknown.slice(0, 6).join(', ')}${unknown.length > 6 ? '…' : ''}`);
     if (!real.every((p) => p.country)) warnings.push(`${tag}: alcuni giocatori senza nazione`);
   }
   return { errors, warnings };

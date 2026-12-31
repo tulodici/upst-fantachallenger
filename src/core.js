@@ -1,5 +1,5 @@
 import {
-  POOL_SIZE, CAPTAIN_WEEKS, isCaptainEligible, validatePicks, pointsFor, withPositions,
+  POOL_SIZE, CAPTAIN_MAX_POS, CAPTAIN_WEEKS, isCaptainEligible, validatePicks, pointsFor, withPositions,
 } from '../shared/rules.js';
 import { nameKey } from './providers/manual.js';
 import { addDays, dayOfWeekOf, mondayOf, romeParts, romeToUtc, windowOf, windowState } from './time.js';
@@ -67,7 +67,7 @@ export function createCore({ db, provider, api, bot, clock, config = {} }) {
          FROM rankings r JOIN players p ON p.id = r.player_id
         WHERE r.week_start = ? AND r.pos BETWEEN ? AND ?
         ORDER BY r.pos`,
-      [ctx.refWeek, 201, POOL_SIZE],
+      [ctx.refWeek, 201, CAPTAIN_MAX_POS],
     );
   }
 
@@ -530,7 +530,7 @@ export function createCore({ db, provider, api, bot, clock, config = {} }) {
     const prevResults = await db.all(
       `SELECT tr.tournament_id, tr.player_id, tr.reached FROM tournament_results tr JOIN tournaments t ON t.id = tr.tournament_id WHERE t.week_start = ?`, [prev]);
     const pos = await refPositions(ctx, [...new Set(prevResults.map((r) => r.player_id))]);
-    const captainPool = await db.all('SELECT player_id FROM rankings WHERE week_start = ? AND pos BETWEEN 201 AND ? ORDER BY pos', [ctx.refWeek, POOL_SIZE]);
+    const captainPool = await db.all('SELECT player_id FROM rankings WHERE week_start = ? AND pos BETWEEN 201 AND ? ORDER BY pos', [ctx.refWeek, CAPTAIN_MAX_POS]);
     if (!captainPool.length) throw new AppError('NO_RANKING', 'Ranking non disponibile', 503);
     // generatore pseudo-casuale con seme fisso: risultati ripetibili
     let seed = 20261118;

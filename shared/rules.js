@@ -3,7 +3,7 @@
 // Vincoli top-125/top-200 (RL-11): non attivi sulla rosa per torneo, tenuti per un eventuale ripristino.
 export const MAX_TOP125 = 1;
 export const MAX_TOP200 = 3; // il top-125 e' incluso nel conteggio (RL-11)
-export const POOL_SIZE = 900;
+export const POOL_SIZE = 1000; // giocatori importati dal ranking; il Capitano resta 201-900 (CAPTAIN_MAX_POS)
 export const CAPTAIN_MIN_POS = 201;
 export const CAPTAIN_MAX_POS = 900;
 export const POINTS = { winner: 10, finalist: 5, semifinalist: 2 };
@@ -56,7 +56,7 @@ function counts(positions) {
 export function canAdd(current, pos) {
   const tier = tierOf(pos);
   if (tier === 'none') {
-    return { ok: false, code: 'NOT_IN_POOL', reason: 'Fuori dai primi 900 del ranking' };
+    return { ok: false, code: 'NOT_IN_POOL', reason: `Fuori dai primi ${POOL_SIZE} del ranking` };
   }
   const c = counts(current);
   if (tier === 'top125' && c.top125 >= MAX_TOP125) {

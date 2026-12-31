@@ -9,14 +9,15 @@ test('RL-11: vincoli top-125 / top-200', () => {
   assert.equal(tierOf(126), 'top200');
   assert.equal(tierOf(200), 'top200');
   assert.equal(tierOf(201), 'other');
-  assert.equal(tierOf(901), 'none');
+  assert.equal(tierOf(901), 'other');
+  assert.equal(tierOf(1001), 'none');
   assert.equal(canAdd([], 50).ok, true);
   assert.equal(canAdd([50], 100).code, 'TOP125_LIMIT');
   assert.equal(canAdd([50, 150], 180).ok, true); // 1 top-125 + 2 top-200
   assert.equal(canAdd([50, 150, 180], 190).code, 'TOP200_LIMIT');
   assert.equal(canAdd([150, 160, 170], 50).code, 'TOP200_LIMIT'); // il top-125 conta nei top-200
   assert.equal(canAdd([150, 160, 170], 500).ok, true);
-  assert.equal(canAdd([], 901).code, 'NOT_IN_POOL');
+  assert.equal(canAdd([], 1001).code, 'NOT_IN_POOL');
 });
 
 test('validazione della rosa per torneo', () => {
