@@ -1,9 +1,35 @@
 {
   "_nota": "Solo calendario: i tabelloni vengono caricati domenica 3 gennaio con gli stessi id.",
   "tournaments": [
-    { "id": "2027-01-04-canberra", "name": "Canberra International", "location": "Canberra, Australia", "draw": [] },
-    { "id": "2027-01-04-bengaluru", "name": "Bengaluru Open", "location": "Bengaluru, India", "draw": [] },
-    { "id": "2027-01-04-noumea", "name": "BNC Tennis Open", "location": "Nouméa, Nuova Caledonia", "draw": [] },
-    { "id": "2027-01-04-nottingham", "name": "Lexus Nottingham Challenger", "location": "Nottingham, Gran Bretagna", "draw": [] }
+    {
+      "id": "2027-01-04-canberra",
+      "name": "Canberra International",
+      "location": "Canberra, Australia",
+      "draw": []
+    },
+    {
+      "id": "2027-01-04-bengaluru",
+      "name": "Bengaluru Open",
+      "location": "Bengaluru, India",
+      "draw": []
+    },
+    {
+      "id": "2027-01-04-noumea",
+      "name": "BNC Tennis Open",
+      "location": "Nouméa, Nuova Caledonia",
+      "draw": []
+    },
+    {
+      "id": "2027-01-04-biobio",
+      "name": "Challenger del Biobío",
+      "location": "Los Ángeles, Cile",
+      "draw": []
+    },
+    {
+      "id": "2027-01-04-nottingham",
+      "name": "Lexus Nottingham Challenger",
+      "location": "Nottingham, Gran Bretagna",
+      "draw": []
+    }
   ]
 }
