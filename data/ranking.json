@@ -1,0 +1,4506 @@
+{
+"asOf": "2026-12-31",
+"source": "live-tennis.eu official ATP ranking (letto il 31/12/2026)",
+"players": [
+{
+"name": "Alexander Zverev",
+"country": "GER",
+"rank": 1
+},
+{
+"name": "Jannik Sinner",
+"country": "ITA",
+"rank": 2
+},
+{
+"name": "Carlos Alcaraz",
+"country": "ESP",
+"rank": 3
+},
+{
+"name": "Ben Shelton",
+"country": "USA",
+"rank": 4
+},
+{
+"name": "Daniil Medvedev",
+"country": "RUS",
+"rank": 5
+},
+{
+"name": "Arthur Fils",
+"country": "FRA",
+"rank": 6
+},
+{
+"name": "Flavio Cobolli",
+"country": "ITA",
+"rank": 7
+},
+{
+"name": "Frances Tiafoe",
+"country": "USA",
+"rank": 8
+},
+{
+"name": "Taylor Fritz",
+"country": "USA",
+"rank": 9
+},
+{
+"name": "Rafael Jódar",
+"country": "ESP",
+"rank": 10
+},
+{
+"name": "Alex de Minaur",
+"country": "AUS",
+"rank": 11
+},
+{
+"name": "Novak Djoković",
+"country": "SRB",
+"rank": 12
+},
+{
+"name": "Tommy Paul",
+"country": "USA",
+"rank": 13
+},
+{
+"name": "Jiří Lehečka",
+"country": "CZE",
+"rank": 14
+},
+{
+"name": "Jakub Menšík",
+"country": "CZE",
+"rank": 15
+},
+{
+"name": "Alejandro Davidovich Fokina",
+"country": "ESP",
+"rank": 16
+},
+{
+"name": "Félix Auger-Aliassime",
+"country": "CAN",
+"rank": 17
+},
+{
+"name": "Casper Ruud",
+"country": "NOR",
+"rank": 18
+},
+{
+"name": "Brandon Nakashima",
+"country": "USA",
+"rank": 19
+},
+{
+"name": "Francisco Cerúndolo",
+"country": "ARG",
+"rank": 20
+},
+{
+"name": "Luciano Darderi",
+"country": "ITA",
+"rank": 21
+},
+{
+"name": "Learner Tien",
+"country": "USA",
+"rank": 22
+},
+{
+"name": "Andrey Rublev",
+"country": "RUS",
+"rank": 23
+},
+{
+"name": "Karen Khachanov",
+"country": "RUS",
+"rank": 24
+},
+{
+"name": "Alexander Bublik",
+"country": "KAZ",
+"rank": 25
+},
+{
+"name": "Valentin Vacherot",
+"country": "MON",
+"rank": 26
+},
+{
+"name": "Lorenzo Musetti",
+"country": "ITA",
+"rank": 27
+},
+{
+"name": "Alexander Blockx",
+"country": "BEL",
+"rank": 28
+},
+{
+"name": "Tomás Martín Etcheverry",
+"country": "ARG",
+"rank": 29
+},
+{
+"name": "Hubert Hurkacz",
+"country": "POL",
+"rank": 30
+},
+{
+"name": "Alejandro Tabilo",
+"country": "CHI",
+"rank": 31
+},
+{
+"name": "Ignacio Buse",
+"country": "PER",
+"rank": 32
+},
+{
+"name": "Luca Van Assche",
+"country": "FRA",
+"rank": 33
+},
+{
+"name": "Arthur Fery",
+"country": "GBR",
+"rank": 34
+},
+{
+"name": "Alex Michelsen",
+"country": "USA",
+"rank": 35
+},
+{
+"name": "Stefanos Tsitsipas",
+"country": "GRE",
+"rank": 36
+},
+{
+"name": "Matteo Arnaldi",
+"country": "ITA",
+"rank": 37
+},
+{
+"name": "Ugo Humbert",
+"country": "FRA",
+"rank": 38
+},
+{
+"name": "Jan Lennard Struff",
+"country": "GER",
+"rank": 39
+},
+{
+"name": "Botic van de Zandschulp",
+"country": "NED",
+"rank": 40
+},
+{
+"name": "Nuno Borges",
+"country": "POR",
+"rank": 41
+},
+{
+"name": "Matteo Berrettini",
+"country": "ITA",
+"rank": 42
+},
+{
+"name": "Daniel Mérida",
+"country": "ESP",
+"rank": 43
+},
+{
+"name": "Zizou Bergs",
+"country": "BEL",
+"rank": 44
+},
+{
+"name": "Quentin Halys",
+"country": "FRA",
+"rank": 45
+},
+{
+"name": "João Fonseca",
+"country": "BRA",
+"rank": 46
+},
+{
+"name": "Thiago Agustín Tirante",
+"country": "ARG",
+"rank": 47
+},
+{
+"name": "Arthur Géa",
+"country": "FRA",
+"rank": 48
+},
+{
+"name": "Mariano Navone",
+"country": "ARG",
+"rank": 49
+},
+{
+"name": "Tallon Griekspoor",
+"country": "NED",
+"rank": 50
+},
+{
+"name": "Denis Shapovalov",
+"country": "CAN",
+"rank": 51
+},
+{
+"name": "Cameron Norrie",
+"country": "GBR",
+"rank": 52
+},
+{
+"name": "Sebastián Báez",
+"country": "ARG",
+"rank": 53
+},
+{
+"name": "Juan Manuel Cerúndolo",
+"country": "ARG",
+"rank": 54
+},
+{
+"name": "Raphaël Collignon",
+"country": "BEL",
+"rank": 55
+},
+{
+"name": "Jaime Faria",
+"country": "POR",
+"rank": 56
+},
+{
+"name": "Arthur Rinderknech",
+"country": "FRA",
+"rank": 57
+},
+{
+"name": "Tomáš Macháč",
+"country": "CZE",
+"rank": 58
+},
+{
+"name": "Adrian Mannarino",
+"country": "FRA",
+"rank": 59
+},
+{
+"name": "Adolfo Daniel Vallejo",
+"country": "PAR",
+"rank": 60
+},
+{
+"name": "Mattia Bellucci",
+"country": "ITA",
+"rank": 61
+},
+{
+"name": "Fábián Marozsán",
+"country": "HUN",
+"rank": 62
+},
+{
+"name": "Miomir Kecmanović",
+"country": "SRB",
+"rank": 63
+},
+{
+"name": "Rinky Hijikata",
+"country": "AUS",
+"rank": 64
+},
+{
+"name": "Camilo Ugo Carabelli",
+"country": "ARG",
+"rank": 65
+},
+{
+"name": "Yannick Hanfmann",
+"country": "GER",
+"rank": 66
+},
+{
+"name": "Ethan Quinn",
+"country": "USA",
+"rank": 67
+},
+{
+"name": "Vít Kopřiva",
+"country": "CZE",
+"rank": 68
+},
+{
+"name": "Facundo Díaz Acosta",
+"country": "ARG",
+"rank": 69
+},
+{
+"name": "Jaume Munar",
+"country": "ESP",
+"rank": 70
+},
+{
+"name": "Martin Landaluce",
+"country": "ESP",
+"rank": 71
+},
+{
+"name": "Daniel Altmaier",
+"country": "GER",
+"rank": 72
+},
+{
+"name": "Alex Molčan",
+"country": "SVK",
+"rank": 73
+},
+{
+"name": "Roman Safiullin",
+"country": "RUS",
+"rank": 74
+},
+{
+"name": "Térence Atmane",
+"country": "FRA",
+"rank": 75
+},
+{
+"name": "Pablo Carreño Busta",
+"country": "ESP",
+"rank": 76
+},
+{
+"name": "Zachary Svajda",
+"country": "USA",
+"rank": 77
+},
+{
+"name": "Hamad Medjedović",
+"country": "SRB",
+"rank": 78
+},
+{
+"name": "Román Andrés Burruchaga",
+"country": "ARG",
+"rank": 79
+},
+{
+"name": "Titouan Droguet",
+"country": "FRA",
+"rank": 80
+},
+{
+"name": "Kamil Majchrzak",
+"country": "POL",
+"rank": 81
+},
+{
+"name": "Nikoloz Basilashvili",
+"country": "GEO",
+"rank": 82
+},
+{
+"name": "James Duckworth",
+"country": "AUS",
+"rank": 83
+},
+{
+"name": "Aleksandar Kovačević",
+"country": "USA",
+"rank": 84
+},
+{
+"name": "Coleman Wong",
+"country": "HKG",
+"rank": 85
+},
+{
+"name": "Kyrian Jacquet",
+"country": "FRA",
+"rank": 86
+},
+{
+"name": "Thiago Seyboth Wild",
+"country": "BRA",
+"rank": 87
+},
+{
+"name": "Dino Prižmić",
+"country": "CRO",
+"rank": 88
+},
+{
+"name": "Toby Samuel",
+"country": "GBR",
+"rank": 89
+},
+{
+"name": "Jacob Fearnley",
+"country": "GBR",
+"rank": 90
+},
+{
+"name": "Damir Džumhur",
+"country": "BIH",
+"rank": 91
+},
+{
+"name": "Marco Trungelliti",
+"country": "ARG",
+"rank": 92
+},
+{
+"name": "Benjamin Bonzi",
+"country": "FRA",
+"rank": 93
+},
+{
+"name": "Yunchaokete Bu",
+"country": "CHN",
+"rank": 94
+},
+{
+"name": "Jenson Brooksby",
+"country": "USA",
+"rank": 95
+},
+{
+"name": "Marcos Giron",
+"country": "USA",
+"rank": 96
+},
+{
+"name": "Otto Virtanen",
+"country": "FIN",
+"rank": 97
+},
+{
+"name": "Zsombor Piros",
+"country": "HUN",
+"rank": 98
+},
+{
+"name": "Adam Walton",
+"country": "AUS",
+"rank": 99
+},
+{
+"name": "Michael Zheng",
+"country": "USA",
+"rank": 100
+},
+{
+"name": "Marin Čilić",
+"country": "CRO",
+"rank": 101
+},
+{
+"name": "Aleksandr Shevchenko",
+"country": "KAZ",
+"rank": 102
+},
+{
+"name": "Sebastian Korda",
+"country": "USA",
+"rank": 103
+},
+{
+"name": "Martin Damm",
+"country": "USA",
+"rank": 104
+},
+{
+"name": "Lloyd Harris",
+"country": "RSA",
+"rank": 105
+},
+{
+"name": "Jesper de Jong",
+"country": "NED",
+"rank": 106
+},
+{
+"name": "Yibing Wu",
+"country": "CHN",
+"rank": 107
+},
+{
+"name": "Hugo Dellien",
+"country": "BOL",
+"rank": 108
+},
+{
+"name": "Nishesh Basavareddy",
+"country": "USA",
+"rank": 109
+},
+{
+"name": "Corentin Moutet",
+"country": "FRA",
+"rank": 110
+},
+{
+"name": "Lorenzo Sonego",
+"country": "ITA",
+"rank": 111
+},
+{
+"name": "Hugo Gaston",
+"country": "FRA",
+"rank": 112
+},
+{
+"name": "Dalibor Svrčina",
+"country": "CZE",
+"rank": 113
+},
+{
+"name": "Clément Chidekh",
+"country": "FRA",
+"rank": 114
+},
+{
+"name": "Jan Choinski",
+"country": "GBR",
+"rank": 115
+},
+{
+"name": "Henrique Rocha",
+"country": "POR",
+"rank": 116
+},
+{
+"name": "Dane Sweeny",
+"country": "AUS",
+"rank": 117
+},
+{
+"name": "Christopher O'Connell",
+"country": "AUS",
+"rank": 118
+},
+{
+"name": "Jurij Rodionov",
+"country": "AUT",
+"rank": 119
+},
+{
+"name": "Pedro Martínez",
+"country": "ESP",
+"rank": 120
+},
+{
+"name": "Valentin Royer",
+"country": "FRA",
+"rank": 121
+},
+{
+"name": "Sebastian Ofner",
+"country": "AUT",
+"rank": 122
+},
+{
+"name": "Emilio Nava",
+"country": "USA",
+"rank": 123
+},
+{
+"name": "Borna Gojo",
+"country": "CRO",
+"rank": 124
+},
+{
+"name": "Francesco Passaro",
+"country": "ITA",
+"rank": 125
+},
+{
+"name": "Sho Shimabukuro",
+"country": "JPN",
+"rank": 126
+},
+{
+"name": "Laslo Djere",
+"country": "SRB",
+"rank": 127
+},
+{
+"name": "Alexei Popyrin",
+"country": "AUS",
+"rank": 128
+},
+{
+"name": "Nicolás Mejía",
+"country": "COL",
+"rank": 129
+},
+{
+"name": "Tristan Schoolkate",
+"country": "AUS",
+"rank": 130
+},
+{
+"name": "Shintaro Mochizuki",
+"country": "JPN",
+"rank": 131
+},
+{
+"name": "Nikolás Sánchez Izquierdo",
+"country": "ESP",
+"rank": 132
+},
+{
+"name": "Max Alcalá Gurri",
+"country": "ESP",
+"rank": 133
+},
+{
+"name": "Stefanos Sakellaridis",
+"country": "GRE",
+"rank": 134
+},
+{
+"name": "Gustavo Heide",
+"country": "BRA",
+"rank": 135
+},
+{
+"name": "Moïse Kouamé",
+"country": "FRA",
+"rank": 136
+},
+{
+"name": "Grigor Dimitrov",
+"country": "BUL",
+"rank": 137
+},
+{
+"name": "Francisco Comesaña",
+"country": "ARG",
+"rank": 138
+},
+{
+"name": "Rei Sakamoto",
+"country": "JPN",
+"rank": 139
+},
+{
+"name": "Soonwoo Kwon",
+"country": "KOR",
+"rank": 140
+},
+{
+"name": "Aleksandar Vukic",
+"country": "AUS",
+"rank": 141
+},
+{
+"name": "Federico Cina",
+"country": "ITA",
+"rank": 142
+},
+{
+"name": "Giovanni Mpetshi Perricard",
+"country": "FRA",
+"rank": 143
+},
+{
+"name": "Matej Dodig",
+"country": "CRO",
+"rank": 144
+},
+{
+"name": "Andrea Pellegrino",
+"country": "ITA",
+"rank": 145
+},
+{
+"name": "Pablo Llamas Ruiz",
+"country": "ESP",
+"rank": 146
+},
+{
+"name": "Jérôme Kym",
+"country": "SUI",
+"rank": 147
+},
+{
+"name": "Márton Fucsovics",
+"country": "HUN",
+"rank": 148
+},
+{
+"name": "Vilius Gaubas",
+"country": "LTU",
+"rank": 149
+},
+{
+"name": "Darwin Blanch",
+"country": "USA",
+"rank": 150
+},
+{
+"name": "Michael Mmoh",
+"country": "USA",
+"rank": 151
+},
+{
+"name": "Liam Draxl",
+"country": "CAN",
+"rank": 152
+},
+{
+"name": "Dylan Dietrich",
+"country": "SUI",
+"rank": 153
+},
+{
+"name": "Felix Balshaw",
+"country": "FRA",
+"rank": 154
+},
+{
+"name": "Ilia Simakin",
+"country": "RUS",
+"rank": 155
+},
+{
+"name": "Tom Gentzsch",
+"country": "GER",
+"rank": 156
+},
+{
+"name": "Lukas Neumayer",
+"country": "AUT",
+"rank": 157
+},
+{
+"name": "Alexandre Müller",
+"country": "FRA",
+"rank": 158
+},
+{
+"name": "Jack Draper",
+"country": "GBR",
+"rank": 159
+},
+{
+"name": "Zhizhen Zhang",
+"country": "CHN",
+"rank": 160
+},
+{
+"name": "Dušan Lajović",
+"country": "SRB",
+"rank": 161
+},
+{
+"name": "Taro Daniel",
+"country": "JPN",
+"rank": 162
+},
+{
+"name": "Billy Harris",
+"country": "GBR",
+"rank": 163
+},
+{
+"name": "Jan Kumstát",
+"country": "CZE",
+"rank": 164
+},
+{
+"name": "Gabriel Diallo",
+"country": "CAN",
+"rank": 165
+},
+{
+"name": "Pavel Kotov",
+"country": "RUS",
+"rank": 166
+},
+{
+"name": "Andrea Guerrieri",
+"country": "ITA",
+"rank": 167
+},
+{
+"name": "Mark Lajal",
+"country": "EST",
+"rank": 168
+},
+{
+"name": "Joel Schwärzler",
+"country": "AUT",
+"rank": 169
+},
+{
+"name": "Gauthier Onclin",
+"country": "BEL",
+"rank": 170
+},
+{
+"name": "Nicolai Budkov Kjaer",
+"country": "NOR",
+"rank": 171
+},
+{
+"name": "Sascha Gueymard Wayenburg",
+"country": "FRA",
+"rank": 172
+},
+{
+"name": "Marco Cecchinato",
+"country": "ITA",
+"rank": 173
+},
+{
+"name": "Guido Iván Justo",
+"country": "ARG",
+"rank": 174
+},
+{
+"name": "Bernard Tomic",
+"country": "AUS",
+"rank": 175
+},
+{
+"name": "Mika Brunold",
+"country": "SUI",
+"rank": 176
+},
+{
+"name": "Stefano Travaglia",
+"country": "ITA",
+"rank": 177
+},
+{
+"name": "Chris Rodesch",
+"country": "LUX",
+"rank": 178
+},
+{
+"name": "Iñaki Montes De La Torre",
+"country": "ESP",
+"rank": 179
+},
+{
+"name": "João Lucas Reis Da Silva",
+"country": "BRA",
+"rank": 180
+},
+{
+"name": "Diego Dedura",
+"country": "GER",
+"rank": 181
+},
+{
+"name": "Elmer Møller",
+"country": "DEN",
+"rank": 182
+},
+{
+"name": "Clément Tabur",
+"country": "FRA",
+"rank": 183
+},
+{
+"name": "Gonzalo Bueno",
+"country": "PER",
+"rank": 184
+},
+{
+"name": "Matheus Pucinelli De Almeida",
+"country": "BRA",
+"rank": 185
+},
+{
+"name": "Harold Mayot",
+"country": "FRA",
+"rank": 186
+},
+{
+"name": "Jack Pinnington Jones",
+"country": "GBR",
+"rank": 187
+},
+{
+"name": "Kilian Feldbausch",
+"country": "SUI",
+"rank": 188
+},
+{
+"name": "Marat Sharipov",
+"country": "RUS",
+"rank": 189
+},
+{
+"name": "Matthew Dellavedova",
+"country": "AUS",
+"rank": 190
+},
+{
+"name": "Alexis Galarneau",
+"country": "CAN",
+"rank": 191
+},
+{
+"name": "Tristan Boyer",
+"country": "USA",
+"rank": 192
+},
+{
+"name": "Juan Manuel La Serna",
+"country": "ARG",
+"rank": 193
+},
+{
+"name": "David Jordá Sanchis",
+"country": "ESP",
+"rank": 194
+},
+{
+"name": "Timofey Skatov",
+"country": "KAZ",
+"rank": 195
+},
+{
+"name": "Luka Pavlovic",
+"country": "FRA",
+"rank": 196
+},
+{
+"name": "Andre Ilagan",
+"country": "USA",
+"rank": 197
+},
+{
+"name": "Valerio Aboian",
+"country": "ARG",
+"rank": 198
+},
+{
+"name": "August Holmgren",
+"country": "DEN",
+"rank": 199
+},
+{
+"name": "Edas Butvilas",
+"country": "LTU",
+"rank": 200
+},
+{
+"name": "Henry Searle",
+"country": "GBR",
+"rank": 201
+},
+{
+"name": "Keegan Smith",
+"country": "USA",
+"rank": 202
+},
+{
+"name": "J.J. Wolf",
+"country": "USA",
+"rank": 203
+},
+{
+"name": "Franco Roncadelli",
+"country": "URU",
+"rank": 204
+},
+{
+"name": "Mattéo Martineau",
+"country": "FRA",
+"rank": 205
+},
+{
+"name": "Tomás Barrios Vera",
+"country": "CHI",
+"rank": 206
+},
+{
+"name": "Daniil Glinka",
+"country": "EST",
+"rank": 207
+},
+{
+"name": "Lautaro Midon",
+"country": "ARG",
+"rank": 208
+},
+{
+"name": "Oriol Roca Batalla",
+"country": "ESP",
+"rank": 209
+},
+{
+"name": "Marvin Möller",
+"country": "GER",
+"rank": 210
+},
+{
+"name": "Juan Carlos Prado Angelo",
+"country": "BOL",
+"rank": 211
+},
+{
+"name": "Facundo Mena",
+"country": "ARG",
+"rank": 212
+},
+{
+"name": "Rio Noguchi",
+"country": "JPN",
+"rank": 213
+},
+{
+"name": "Oliver Tarvet",
+"country": "GBR",
+"rank": 214
+},
+{
+"name": "Pol Martín Tiffon",
+"country": "ESP",
+"rank": 215
+},
+{
+"name": "Kimmer Coppejans",
+"country": "BEL",
+"rank": 216
+},
+{
+"name": "Felipe Meligeni Alves",
+"country": "BRA",
+"rank": 217
+},
+{
+"name": "Daniel Rincon",
+"country": "ESP",
+"rank": 218
+},
+{
+"name": "Andy Andrade",
+"country": "ECU",
+"rank": 219
+},
+{
+"name": "Braden Shick",
+"country": "USA",
+"rank": 220
+},
+{
+"name": "Colton Smith",
+"country": "USA",
+"rank": 221
+},
+{
+"name": "Raúl Brancaccio",
+"country": "ITA",
+"rank": 222
+},
+{
+"name": "Liam Broady",
+"country": "GBR",
+"rank": 223
+},
+{
+"name": "Remy Bertola",
+"country": "SUI",
+"rank": 224
+},
+{
+"name": "Ilya Ivashka",
+"country": "BLR",
+"rank": 225
+},
+{
+"name": "Aidan Mayo",
+"country": "USA",
+"rank": 226
+},
+{
+"name": "Thiago Monteiro",
+"country": "BRA",
+"rank": 227
+},
+{
+"name": "Alex Barrena",
+"country": "ARG",
+"rank": 228
+},
+{
+"name": "Stefan Kozlov",
+"country": "USA",
+"rank": 229
+},
+{
+"name": "Genaro Olivieri",
+"country": "ARG",
+"rank": 230
+},
+{
+"name": "Maxim Mrva",
+"country": "CZE",
+"rank": 231
+},
+{
+"name": "Alex Bolt",
+"country": "AUS",
+"rank": 232
+},
+{
+"name": "Omar Jasika",
+"country": "AUS",
+"rank": 233
+},
+{
+"name": "Francesco Maestrelli",
+"country": "ITA",
+"rank": 234
+},
+{
+"name": "Jay Friend",
+"country": "JPN",
+"rank": 235
+},
+{
+"name": "Juan Bautista Torres",
+"country": "ARG",
+"rank": 236
+},
+{
+"name": "Thomas Faurel",
+"country": "FRA",
+"rank": 237
+},
+{
+"name": "Juncheng Shang",
+"country": "CHN",
+"rank": 238
+},
+{
+"name": "Luca Nardi",
+"country": "ITA",
+"rank": 239
+},
+{
+"name": "Max Hans Rehberg",
+"country": "GER",
+"rank": 240
+},
+{
+"name": "Alejandro Moro Cañas",
+"country": "ESP",
+"rank": 241
+},
+{
+"name": "Harry Wendelken",
+"country": "GBR",
+"rank": 242
+},
+{
+"name": "Federico Agustin Gomez",
+"country": "ARG",
+"rank": 243
+},
+{
+"name": "Pierre Hugues Herbert",
+"country": "FRA",
+"rank": 244
+},
+{
+"name": "Yosuke Watanuki",
+"country": "JPN",
+"rank": 245
+},
+{
+"name": "Roberto Carballés Baena",
+"country": "ESP",
+"rank": 246
+},
+{
+"name": "Michele Ribecai",
+"country": "ITA",
+"rank": 247
+},
+{
+"name": "Philip Henning",
+"country": "RSA",
+"rank": 248
+},
+{
+"name": "Maks Kaśnikowski",
+"country": "POL",
+"rank": 249
+},
+{
+"name": "Juan Pablo Varillas",
+"country": "PER",
+"rank": 250
+},
+{
+"name": "Max Houkes",
+"country": "NED",
+"rank": 251
+},
+{
+"name": "Patrick Kypson",
+"country": "USA",
+"rank": 252
+},
+{
+"name": "Matías Soto",
+"country": "CHI",
+"rank": 253
+},
+{
+"name": "Luka Mikrut",
+"country": "CRO",
+"rank": 254
+},
+{
+"name": "Felix Gill",
+"country": "GBR",
+"rank": 255
+},
+{
+"name": "Mees Rottgering",
+"country": "NED",
+"rank": 256
+},
+{
+"name": "Chun Hsin Tseng",
+"country": "TWN",
+"rank": 257
+},
+{
+"name": "Leandro Riedi",
+"country": "SUI",
+"rank": 258
+},
+{
+"name": "Lui Maxted",
+"country": "GBR",
+"rank": 259
+},
+{
+"name": "Filippo Romano",
+"country": "ITA",
+"rank": 260
+},
+{
+"name": "Vitaliy Sachko",
+"country": "UKR",
+"rank": 261
+},
+{
+"name": "Sumit Nagal",
+"country": "IND",
+"rank": 262
+},
+{
+"name": "Cristian Garín",
+"country": "CHI",
+"rank": 263
+},
+{
+"name": "Eliot Spizzirri",
+"country": "USA",
+"rank": 264
+},
+{
+"name": "Rodrigo Pacheco Mendez",
+"country": "MEX",
+"rank": 265
+},
+{
+"name": "Abdullah Shelbayh",
+"country": "JOR",
+"rank": 266
+},
+{
+"name": "Sebastian Gorzny",
+"country": "USA",
+"rank": 267
+},
+{
+"name": "Dominic Stricker",
+"country": "SUI",
+"rank": 268
+},
+{
+"name": "Yu-hsiou Hsu",
+"country": "TWN",
+"rank": 269
+},
+{
+"name": "Gianluca Cadenasso",
+"country": "ITA",
+"rank": 270
+},
+{
+"name": "Calvin Hémery",
+"country": "FRA",
+"rank": 271
+},
+{
+"name": "Mackenzie McDonald",
+"country": "USA",
+"rank": 272
+},
+{
+"name": "Nicolás Kicker",
+"country": "ARG",
+"rank": 273
+},
+{
+"name": "Yi Zhou",
+"country": "CHN",
+"rank": 274
+},
+{
+"name": "Cezar Crețu",
+"country": "ROU",
+"rank": 275
+},
+{
+"name": "Petr Bar Biryukov",
+"country": "RUS",
+"rank": 276
+},
+{
+"name": "Svyatoslav Gulin",
+"country": "RUS",
+"rank": 277
+},
+{
+"name": "Alexander Ritschard",
+"country": "SUI",
+"rank": 278
+},
+{
+"name": "Luis Carlos Alvarez",
+"country": "MEX",
+"rank": 279
+},
+{
+"name": "Buvaysar Gadamauri",
+"country": "BEL",
+"rank": 280
+},
+{
+"name": "Hayato Matsuoka",
+"country": "JPN",
+"rank": 281
+},
+{
+"name": "Reilly Opelka",
+"country": "USA",
+"rank": 282
+},
+{
+"name": "Max Basing",
+"country": "GBR",
+"rank": 283
+},
+{
+"name": "Mili Poljičak",
+"country": "CRO",
+"rank": 284
+},
+{
+"name": "Hynek Bartoň",
+"country": "CZE",
+"rank": 285
+},
+{
+"name": "Zdeněk Kolář",
+"country": "CZE",
+"rank": 286
+},
+{
+"name": "Daniel Milavsky",
+"country": "USA",
+"rank": 287
+},
+{
+"name": "Gonzalo Villanueva",
+"country": "ARG",
+"rank": 288
+},
+{
+"name": "Petr Nesterov",
+"country": "BUL",
+"rank": 289
+},
+{
+"name": "Fajing Sun",
+"country": "CHN",
+"rank": 290
+},
+{
+"name": "Igor Marcondes",
+"country": "BRA",
+"rank": 291
+},
+{
+"name": "Jonáš Forejtek",
+"country": "CZE",
+"rank": 292
+},
+{
+"name": "Charles Broom",
+"country": "GBR",
+"rank": 293
+},
+{
+"name": "Radu Mihai Papoe",
+"country": "ROU",
+"rank": 294
+},
+{
+"name": "Masamichi Imamura",
+"country": "JPN",
+"rank": 295
+},
+{
+"name": "Juan Pablo Ficovich",
+"country": "ARG",
+"rank": 296
+},
+{
+"name": "Filip Jianu",
+"country": "ROU",
+"rank": 297
+},
+{
+"name": "Nick Hardt",
+"country": "DOM",
+"rank": 298
+},
+{
+"name": "Yankı Erel",
+"country": "TUR",
+"rank": 299
+},
+{
+"name": "Timo Legout",
+"country": "FRA",
+"rank": 300
+},
+{
+"name": "Alejo Sanchez Quilez",
+"country": "ESP",
+"rank": 301
+},
+{
+"name": "Pedro Boscardin Dias",
+"country": "BRA",
+"rank": 302
+},
+{
+"name": "Stefan Dostanic",
+"country": "USA",
+"rank": 303
+},
+{
+"name": "Andrej Nedić",
+"country": "BIH",
+"rank": 304
+},
+{
+"name": "Martin Krumich",
+"country": "CZE",
+"rank": 305
+},
+{
+"name": "Dali Blanch",
+"country": "USA",
+"rank": 306
+},
+{
+"name": "Georgii Kravchenko",
+"country": "UKR",
+"rank": 307
+},
+{
+"name": "Joaquin Aguilar Cardozo",
+"country": "URU",
+"rank": 308
+},
+{
+"name": "Enrico Dalla Valle",
+"country": "ITA",
+"rank": 309
+},
+{
+"name": "Carlo Alberto Caniato",
+"country": "ITA",
+"rank": 310
+},
+{
+"name": "Carlos Maria Zarate",
+"country": "ARG",
+"rank": 311
+},
+{
+"name": "Lorenzo Giustino",
+"country": "ITA",
+"rank": 312
+},
+{
+"name": "Stefano Napolitano",
+"country": "ITA",
+"rank": 313
+},
+{
+"name": "Alastair Gray",
+"country": "GBR",
+"rank": 314
+},
+{
+"name": "Guy den Ouden",
+"country": "NED",
+"rank": 315
+},
+{
+"name": "Henri Squire",
+"country": "GER",
+"rank": 316
+},
+{
+"name": "Pavel Lagutin",
+"country": "RUS",
+"rank": 317
+},
+{
+"name": "Lucas Poullain",
+"country": "FRA",
+"rank": 318
+},
+{
+"name": "Luciano Emanuel Ambrogi",
+"country": "ARG",
+"rank": 319
+},
+{
+"name": "Marc-Andrea Hüsler",
+"country": "SUI",
+"rank": 320
+},
+{
+"name": "Sean Cuenin",
+"country": "FRA",
+"rank": 321
+},
+{
+"name": "Holger Rune",
+"country": "DEN",
+"rank": 322
+},
+{
+"name": "Giles Hussey",
+"country": "GBR",
+"rank": 323
+},
+{
+"name": "Francesco Forti",
+"country": "ITA",
+"rank": 324
+},
+{
+"name": "Elias Ymer",
+"country": "SWE",
+"rank": 325
+},
+{
+"name": "Ugo Blanchet",
+"country": "FRA",
+"rank": 326
+},
+{
+"name": "Federico Bondioli",
+"country": "ITA",
+"rank": 327
+},
+{
+"name": "Tiago Pereira",
+"country": "POR",
+"rank": 328
+},
+{
+"name": "Philip Sekulic",
+"country": "AUS",
+"rank": 329
+},
+{
+"name": "Arthur Nagel",
+"country": "FRA",
+"rank": 330
+},
+{
+"name": "Patrick Schoen",
+"country": "SUI",
+"rank": 331
+},
+{
+"name": "Daniel Michalski",
+"country": "POL",
+"rank": 332
+},
+{
+"name": "Giorgio Tabacco",
+"country": "ITA",
+"rank": 333
+},
+{
+"name": "James McCabe",
+"country": "AUS",
+"rank": 334
+},
+{
+"name": "Anton Matusevich",
+"country": "GBR",
+"rank": 335
+},
+{
+"name": "Sandro Kopp",
+"country": "AUT",
+"rank": 336
+},
+{
+"name": "Florent Bax",
+"country": "FRA",
+"rank": 337
+},
+{
+"name": "Cruz Hewitt",
+"country": "AUS",
+"rank": 338
+},
+{
+"name": "Jay Clarke",
+"country": "GBR",
+"rank": 339
+},
+{
+"name": "Laurent Lokoli",
+"country": "FRA",
+"rank": 340
+},
+{
+"name": "Mateus Alves",
+"country": "BRA",
+"rank": 341
+},
+{
+"name": "Matthew William Donald",
+"country": "CZE",
+"rank": 342
+},
+{
+"name": "Ivan Gakhov",
+"country": "RUS",
+"rank": 343
+},
+{
+"name": "Andres Martin",
+"country": "USA",
+"rank": 344
+},
+{
+"name": "Franco Agamenone",
+"country": "ITA",
+"rank": 345
+},
+{
+"name": "Carl Emil Overbeck",
+"country": "DEN",
+"rank": 346
+},
+{
+"name": "Max Schönhaus",
+"country": "GER",
+"rank": 347
+},
+{
+"name": "Kasidit Samrej",
+"country": "THA",
+"rank": 348
+},
+{
+"name": "Florian Broska",
+"country": "GER",
+"rank": 349
+},
+{
+"name": "Sebastian Sorger",
+"country": "AUT",
+"rank": 350
+},
+{
+"name": "Jie Cui",
+"country": "CHN",
+"rank": 351
+},
+{
+"name": "Oliver Crawford",
+"country": "GBR",
+"rank": 352
+},
+{
+"name": "Daniel Elahi Galán",
+"country": "COL",
+"rank": 353
+},
+{
+"name": "Alibek Kachmazov",
+"country": "RUS",
+"rank": 354
+},
+{
+"name": "Frederico Ferreira Silva",
+"country": "POR",
+"rank": 355
+},
+{
+"name": "Moez Echargui",
+"country": "TUN",
+"rank": 356
+},
+{
+"name": "Daniel Masur",
+"country": "GER",
+"rank": 357
+},
+{
+"name": "Max Wiskandt",
+"country": "GER",
+"rank": 358
+},
+{
+"name": "Duje Ajduković",
+"country": "CRO",
+"rank": 359
+},
+{
+"name": "Karan Singh",
+"country": "IND",
+"rank": 360
+},
+{
+"name": "Yaroslav Demin",
+"country": "RUS",
+"rank": 361
+},
+{
+"name": "Yuta Shimizu",
+"country": "JPN",
+"rank": 362
+},
+{
+"name": "Samuele Pieri",
+"country": "ITA",
+"rank": 363
+},
+{
+"name": "Christian Langmo",
+"country": "USA",
+"rank": 364
+},
+{
+"name": "Jake Delaney",
+"country": "AUS",
+"rank": 365
+},
+{
+"name": "Raphaël Pérot",
+"country": "FRA",
+"rank": 366
+},
+{
+"name": "Eliakim Coulibaly",
+"country": "CIV",
+"rank": 367
+},
+{
+"name": "Murphy Cassone",
+"country": "USA",
+"rank": 368
+},
+{
+"name": "Eduardo Ribeiro",
+"country": "BRA",
+"rank": 369
+},
+{
+"name": "Mert Alkaya",
+"country": "TUR",
+"rank": 370
+},
+{
+"name": "Akira Santillan",
+"country": "JPN",
+"rank": 371
+},
+{
+"name": "Massimo Giunta",
+"country": "ITA",
+"rank": 372
+},
+{
+"name": "Ognjen Milić",
+"country": "SRB",
+"rank": 373
+},
+{
+"name": "Carlos Sánchez Jover",
+"country": "ESP",
+"rank": 374
+},
+{
+"name": "Hiroki Moriya",
+"country": "JPN",
+"rank": 375
+},
+{
+"name": "Sergey Fomin",
+"country": "UZB",
+"rank": 376
+},
+{
+"name": "Aziz Dougaz",
+"country": "TUN",
+"rank": 377
+},
+{
+"name": "Paul Jubb",
+"country": "GBR",
+"rank": 378
+},
+{
+"name": "Dimitar Kuzmanov",
+"country": "BUL",
+"rank": 379
+},
+{
+"name": "Andrey Chepelev",
+"country": "RUS",
+"rank": 380
+},
+{
+"name": "Mikhail Kukushkin",
+"country": "KAZ",
+"rank": 381
+},
+{
+"name": "Tommaso Compagnucci",
+"country": "ITA",
+"rank": 382
+},
+{
+"name": "Gilles Arnaud Bailly",
+"country": "BEL",
+"rank": 383
+},
+{
+"name": "Juan Cruz Martin Manzano",
+"country": "ITA",
+"rank": 384
+},
+{
+"name": "Ryan Nijboer",
+"country": "NED",
+"rank": 385
+},
+{
+"name": "Norbert Gombos",
+"country": "SVK",
+"rank": 386
+},
+{
+"name": "Benjamin Hassan",
+"country": "LBN",
+"rank": 387
+},
+{
+"name": "Robert Strombachs",
+"country": "LAT",
+"rank": 388
+},
+{
+"name": "Jacopo Vasami",
+"country": "ITA",
+"rank": 389
+},
+{
+"name": "Miguel Damas",
+"country": "ESP",
+"rank": 390
+},
+{
+"name": "Mika Petković",
+"country": "GER",
+"rank": 391
+},
+{
+"name": "Henry Bernet",
+"country": "SUI",
+"rank": 392
+},
+{
+"name": "Blaise Bicknell",
+"country": "JAM",
+"rank": 393
+},
+{
+"name": "Sergi Perez Contri",
+"country": "ESP",
+"rank": 394
+},
+{
+"name": "Miguel Tobon",
+"country": "COL",
+"rank": 395
+},
+{
+"name": "Tuncay Duran",
+"country": "TUR",
+"rank": 396
+},
+{
+"name": "Jack Logé",
+"country": "BEL",
+"rank": 397
+},
+{
+"name": "Jack Kennedy",
+"country": "USA",
+"rank": 398
+},
+{
+"name": "Bor Artnak",
+"country": "SLO",
+"rank": 399
+},
+{
+"name": "Tiago Torres",
+"country": "POR",
+"rank": 400
+},
+{
+"name": "Ivan Ivanov",
+"country": "BUL",
+"rank": 401
+},
+{
+"name": "Oleksii Krutykh",
+"country": "UKR",
+"rank": 402
+},
+{
+"name": "Edward Winter",
+"country": "AUS",
+"rank": 403
+},
+{
+"name": "Juan Estevez",
+"country": "ARG",
+"rank": 404
+},
+{
+"name": "Johannus Monday",
+"country": "GBR",
+"rank": 405
+},
+{
+"name": "Sander Jong",
+"country": "NED",
+"rank": 406
+},
+{
+"name": "Justin Boulais",
+"country": "CAN",
+"rank": 407
+},
+{
+"name": "Enzo Aguiard",
+"country": "AUS",
+"rank": 408
+},
+{
+"name": "Semen Pankin",
+"country": "RUS",
+"rank": 409
+},
+{
+"name": "Manas Dhamne",
+"country": "IND",
+"rank": 410
+},
+{
+"name": "Alan Magadan",
+"country": "MEX",
+"rank": 411
+},
+{
+"name": "Lucio Ratti",
+"country": "ARG",
+"rank": 412
+},
+{
+"name": "Mathys Erhard",
+"country": "FRA",
+"rank": 413
+},
+{
+"name": "Ergi Kırkın",
+"country": "TUR",
+"rank": 414
+},
+{
+"name": "Ozan Baris",
+"country": "USA",
+"rank": 415
+},
+{
+"name": "Mitsuki Wei Kang Leong",
+"country": "MAS",
+"rank": 416
+},
+{
+"name": "Tyler Zink",
+"country": "USA",
+"rank": 417
+},
+{
+"name": "Spencer Johnson",
+"country": "USA",
+"rank": 418
+},
+{
+"name": "Blake Ellis",
+"country": "AUS",
+"rank": 419
+},
+{
+"name": "Nikita Mashtakov",
+"country": "UKR",
+"rank": 420
+},
+{
+"name": "Thanasi Kokkinakis",
+"country": "AUS",
+"rank": 421
+},
+{
+"name": "Khumoyun Sultanov",
+"country": "UZB",
+"rank": 422
+},
+{
+"name": "Marek Gengel",
+"country": "CZE",
+"rank": 423
+},
+{
+"name": "Eric Vanshelboim",
+"country": "UKR",
+"rank": 424
+},
+{
+"name": "Paulo Andre Saraiva Dos Santos",
+"country": "BRA",
+"rank": 425
+},
+{
+"name": "Isaac Becroft",
+"country": "NZL",
+"rank": 426
+},
+{
+"name": "Yannik Kelm",
+"country": "GER",
+"rank": 427
+},
+{
+"name": "Luca Castelnuovo",
+"country": "SUI",
+"rank": 428
+},
+{
+"name": "Li Tu",
+"country": "AUS",
+"rank": 429
+},
+{
+"name": "Gabriele Piraino",
+"country": "ITA",
+"rank": 430
+},
+{
+"name": "Johan Nikles",
+"country": "SUI",
+"rank": 431
+},
+{
+"name": "Hugo Grenier",
+"country": "FRA",
+"rank": 432
+},
+{
+"name": "Robin Bertrand",
+"country": "FRA",
+"rank": 433
+},
+{
+"name": "Gabriel Debru",
+"country": "FRA",
+"rank": 434
+},
+{
+"name": "James Trotter",
+"country": "JPN",
+"rank": 435
+},
+{
+"name": "Moerani Bouzige",
+"country": "AUS",
+"rank": 436
+},
+{
+"name": "Maxime Chazal",
+"country": "FRA",
+"rank": 437
+},
+{
+"name": "Izan Almazan Valiente",
+"country": "ESP",
+"rank": 438
+},
+{
+"name": "Santiago Taverna",
+"country": "ARG",
+"rank": 439
+},
+{
+"name": "Garrett Johns",
+"country": "USA",
+"rank": 440
+},
+{
+"name": "Geoffrey Blancaneaux",
+"country": "FRA",
+"rank": 441
+},
+{
+"name": "Oleksandr Ovcharenko",
+"country": "UKR",
+"rank": 442
+},
+{
+"name": "Ivan Marrero Curbelo",
+"country": "ESP",
+"rank": 443
+},
+{
+"name": "Olle Wallin",
+"country": "SWE",
+"rank": 444
+},
+{
+"name": "Digvijay Pratap Singh",
+"country": "IND",
+"rank": 445
+},
+{
+"name": "Lucas Andrade Da Silva",
+"country": "BRA",
+"rank": 446
+},
+{
+"name": "Alex Martí Pujolras",
+"country": "ESP",
+"rank": 447
+},
+{
+"name": "Luca Staeheli",
+"country": "SUI",
+"rank": 448
+},
+{
+"name": "César Bouchelaghem",
+"country": "FRA",
+"rank": 449
+},
+{
+"name": "Dhakshineswar Suresh",
+"country": "IND",
+"rank": 450
+},
+{
+"name": "Kenta Miyoshi",
+"country": "JPN",
+"rank": 451
+},
+{
+"name": "Maximus Jones",
+"country": "THA",
+"rank": 452
+},
+{
+"name": "Karim Bennani",
+"country": "MAR",
+"rank": 453
+},
+{
+"name": "Dmitry Popko",
+"country": "KAZ",
+"rank": 454
+},
+{
+"name": "Hernán Casanova",
+"country": "ARG",
+"rank": 455
+},
+{
+"name": "Sebastian Dominko",
+"country": "SLO",
+"rank": 456
+},
+{
+"name": "Niels Visker",
+"country": "NED",
+"rank": 457
+},
+{
+"name": "Lorenzo Carboni",
+"country": "ITA",
+"rank": 458
+},
+{
+"name": "Gavin Young",
+"country": "USA",
+"rank": 459
+},
+{
+"name": "Alex Hernandez",
+"country": "MEX",
+"rank": 460
+},
+{
+"name": "Oleg Prihodko",
+"country": "MKD",
+"rank": 461
+},
+{
+"name": "Louis Weßels",
+"country": "GER",
+"rank": 462
+},
+{
+"name": "Thijs Boogaard",
+"country": "NED",
+"rank": 463
+},
+{
+"name": "Gerard Campana Lee",
+"country": "KOR",
+"rank": 464
+},
+{
+"name": "Arthur Cazaux",
+"country": "FRA",
+"rank": 465
+},
+{
+"name": "Alexander Weis",
+"country": "ITA",
+"rank": 466
+},
+{
+"name": "Pierluigi Basile",
+"country": "ITA",
+"rank": 467
+},
+{
+"name": "Peter Makk",
+"country": "HUN",
+"rank": 468
+},
+{
+"name": "Fausto Tabacco",
+"country": "ITA",
+"rank": 469
+},
+{
+"name": "Pedro Sakamoto",
+"country": "BRA",
+"rank": 470
+},
+{
+"name": "Aziz Ouakaa",
+"country": "TUN",
+"rank": 471
+},
+{
+"name": "Niels McDonald",
+"country": "GER",
+"rank": 472
+},
+{
+"name": "Evan Zhu",
+"country": "USA",
+"rank": 473
+},
+{
+"name": "Branko Djurić",
+"country": "SRB",
+"rank": 474
+},
+{
+"name": "Marko Topo",
+"country": "GER",
+"rank": 475
+},
+{
+"name": "Michael Geerts",
+"country": "BEL",
+"rank": 476
+},
+{
+"name": "Álvaro Guillén Meza",
+"country": "ECU",
+"rank": 477
+},
+{
+"name": "Filip Misolic",
+"country": "AUT",
+"rank": 478
+},
+{
+"name": "Murkel Dellien",
+"country": "BOL",
+"rank": 479
+},
+{
+"name": "Daniel Siniakov",
+"country": "CZE",
+"rank": 480
+},
+{
+"name": "Quinn Vandecasteele",
+"country": "USA",
+"rank": 481
+},
+{
+"name": "Koki Matsuda",
+"country": "JPN",
+"rank": 482
+},
+{
+"name": "John Echeverria",
+"country": "ESP",
+"rank": 483
+},
+{
+"name": "Hamish Stewart",
+"country": "GBR",
+"rank": 484
+},
+{
+"name": "Karl Poling",
+"country": "USA",
+"rank": 485
+},
+{
+"name": "Alexander Binda",
+"country": "ITA",
+"rank": 486
+},
+{
+"name": "Filip Jeff Planinšek",
+"country": "SLO",
+"rank": 487
+},
+{
+"name": "Lukáš Pokorný",
+"country": "SVK",
+"rank": 488
+},
+{
+"name": "Eero Vasa",
+"country": "FIN",
+"rank": 489
+},
+{
+"name": "Andrej Martin",
+"country": "SVK",
+"rank": 490
+},
+{
+"name": "Naoya Honda",
+"country": "JPN",
+"rank": 491
+},
+{
+"name": "Lorenzo Joaquín Rodríguez",
+"country": "ARG",
+"rank": 492
+},
+{
+"name": "Trevor Svajda",
+"country": "USA",
+"rank": 493
+},
+{
+"name": "Daniel Jade",
+"country": "FRA",
+"rank": 494
+},
+{
+"name": "Mitchell Krueger",
+"country": "USA",
+"rank": 495
+},
+{
+"name": "Amit Vales",
+"country": "ISR",
+"rank": 496
+},
+{
+"name": "Adrian Ötzbach",
+"country": "GER",
+"rank": 497
+},
+{
+"name": "Andrew Fenty",
+"country": "USA",
+"rank": 498
+},
+{
+"name": "Colin Sinclair",
+"country": "NMI",
+"rank": 499
+},
+{
+"name": "Vladyslav Orlov",
+"country": "UKR",
+"rank": 500
+},
+{
+"name": "Luca Potenza",
+"country": "ITA",
+"rank": 501
+},
+{
+"name": "Max Purcell",
+"country": "AUS",
+"rank": 502
+},
+{
+"name": "Alafia Ayeni",
+"country": "USA",
+"rank": 503
+},
+{
+"name": "Romain Faucon",
+"country": "BEL",
+"rank": 504
+},
+{
+"name": "Pedro Vives Marcos",
+"country": "ESP",
+"rank": 505
+},
+{
+"name": "Kasra Rahmani",
+"country": "IRI",
+"rank": 506
+},
+{
+"name": "Antoine Ghibaudo",
+"country": "FRA",
+"rank": 507
+},
+{
+"name": "Keisuke Saitoh",
+"country": "JPN",
+"rank": 508
+},
+{
+"name": "Saba Purtseladze",
+"country": "GEO",
+"rank": 509
+},
+{
+"name": "George Loffhagen",
+"country": "GBR",
+"rank": 510
+},
+{
+"name": "Guto Miguel",
+"country": "BRA",
+"rank": 511
+},
+{
+"name": "Javier Barranco Cosano",
+"country": "ESP",
+"rank": 512
+},
+{
+"name": "Anton Shepp",
+"country": "NZL",
+"rank": 513
+},
+{
+"name": "Emile Hudd",
+"country": "GBR",
+"rank": 514
+},
+{
+"name": "Ignacio Monzón",
+"country": "ARG",
+"rank": 515
+},
+{
+"name": "Vadym Ursu",
+"country": "UKR",
+"rank": 516
+},
+{
+"name": "Daniel de Jonge",
+"country": "NED",
+"rank": 517
+},
+{
+"name": "Constantin Bittoun Kouzmine",
+"country": "FRA",
+"rank": 518
+},
+{
+"name": "M Rifki Fitriadi",
+"country": "INA",
+"rank": 519
+},
+{
+"name": "Viktor Durasovic",
+"country": "NOR",
+"rank": 520
+},
+{
+"name": "Yanaki Milev",
+"country": "BUL",
+"rank": 521
+},
+{
+"name": "Leonardo Rossi",
+"country": "ITA",
+"rank": 522
+},
+{
+"name": "Sebastian Gima",
+"country": "ROU",
+"rank": 523
+},
+{
+"name": "Samir Banerjee",
+"country": "USA",
+"rank": 524
+},
+{
+"name": "Miloš Karol",
+"country": "SVK",
+"rank": 525
+},
+{
+"name": "Petr Brunclík",
+"country": "CZE",
+"rank": 526
+},
+{
+"name": "Kaylan Bigun",
+"country": "USA",
+"rank": 527
+},
+{
+"name": "Ioannis Xilas",
+"country": "GRE",
+"rank": 528
+},
+{
+"name": "Alec Deckers",
+"country": "NED",
+"rank": 529
+},
+{
+"name": "Millen Hurrion",
+"country": "GBR",
+"rank": 530
+},
+{
+"name": "Dušan Obradović",
+"country": "SRB",
+"rank": 531
+},
+{
+"name": "Patrick Zahraj",
+"country": "GER",
+"rank": 532
+},
+{
+"name": "Daniil Ostapenkov",
+"country": "BLR",
+"rank": 533
+},
+{
+"name": "Adrian Boitan",
+"country": "ROU",
+"rank": 534
+},
+{
+"name": "Giuseppe La Vela",
+"country": "ITA",
+"rank": 535
+},
+{
+"name": "Denis Yevseyev",
+"country": "KAZ",
+"rank": 536
+},
+{
+"name": "Carlos Taberner",
+"country": "ESP",
+"rank": 537
+},
+{
+"name": "Théo Papamalamis",
+"country": "FRA",
+"rank": 538
+},
+{
+"name": "Federico Arnaboldi",
+"country": "ITA",
+"rank": 539
+},
+{
+"name": "Dan Added",
+"country": "FRA",
+"rank": 540
+},
+{
+"name": "Anton Arzhankin",
+"country": "RUS",
+"rank": 541
+},
+{
+"name": "Lorenzo Angelini",
+"country": "ITA",
+"rank": 542
+},
+{
+"name": "William Rejchtman Vinciguerra",
+"country": "SWE",
+"rank": 543
+},
+{
+"name": "Oliver Bonding",
+"country": "GBR",
+"rank": 544
+},
+{
+"name": "Luca Wiedenmann",
+"country": "GER",
+"rank": 545
+},
+{
+"name": "Sergio Callejon Hernando",
+"country": "ESP",
+"rank": 546
+},
+{
+"name": "Arthur Weber",
+"country": "FRA",
+"rank": 547
+},
+{
+"name": "Alex Martinez",
+"country": "ESP",
+"rank": 548
+},
+{
+"name": "Shunsuke Mitsui",
+"country": "JPN",
+"rank": 549
+},
+{
+"name": "Edoardo Chérié Lignière",
+"country": "ITA",
+"rank": 550
+},
+{
+"name": "Kaichi Uchida",
+"country": "JPN",
+"rank": 551
+},
+{
+"name": "Casey Hoole",
+"country": "AUS",
+"rank": 552
+},
+{
+"name": "Dev Javia",
+"country": "IND",
+"rank": 553
+},
+{
+"name": "Maximo Zeitune",
+"country": "ARG",
+"rank": 554
+},
+{
+"name": "Leo Borg",
+"country": "SWE",
+"rank": 555
+},
+{
+"name": "Thiago Cigarran",
+"country": "ARG",
+"rank": 556
+},
+{
+"name": "Tung Lin Wu",
+"country": "TWN",
+"rank": 557
+},
+{
+"name": "Oskari Paldanius",
+"country": "FIN",
+"rank": 558
+},
+{
+"name": "Adrian Andreev",
+"country": "BUL",
+"rank": 559
+},
+{
+"name": "Yassine Dlimi",
+"country": "MAR",
+"rank": 560
+},
+{
+"name": "Yanis Ghazouani Durand",
+"country": "FRA",
+"rank": 561
+},
+{
+"name": "Matisse Bobichon",
+"country": "FRA",
+"rank": 562
+},
+{
+"name": "João Domingues",
+"country": "POR",
+"rank": 563
+},
+{
+"name": "Robin Catry",
+"country": "FRA",
+"rank": 564
+},
+{
+"name": "Tibo Colson",
+"country": "BEL",
+"rank": 565
+},
+{
+"name": "Alec Beckley",
+"country": "RSA",
+"rank": 566
+},
+{
+"name": "Melios Efstathiou",
+"country": "CYP",
+"rank": 567
+},
+{
+"name": "Ryan Seggerman",
+"country": "USA",
+"rank": 568
+},
+{
+"name": "Jamie Mackenzie",
+"country": "GER",
+"rank": 569
+},
+{
+"name": "Iliyan Radulov",
+"country": "BUL",
+"rank": 570
+},
+{
+"name": "Manuel Mazza",
+"country": "ITA",
+"rank": 571
+},
+{
+"name": "Fares Zakaria",
+"country": "EGY",
+"rank": 572
+},
+{
+"name": "Filip Peliwo",
+"country": "POL",
+"rank": 573
+},
+{
+"name": "Dimitris Sakellaridis",
+"country": "GRE",
+"rank": 574
+},
+{
+"name": "Cosme Rolland De Ravel",
+"country": "FRA",
+"rank": 575
+},
+{
+"name": "Bryce Nakashima",
+"country": "USA",
+"rank": 576
+},
+{
+"name": "Beibit Zhukayev",
+"country": "KAZ",
+"rank": 577
+},
+{
+"name": "Rigele Te",
+"country": "CHN",
+"rank": 578
+},
+{
+"name": "Corentin Denolly",
+"country": "FRA",
+"rank": 579
+},
+{
+"name": "Maxime Janvier",
+"country": "FRA",
+"rank": 580
+},
+{
+"name": "Nicolas Tepmahc",
+"country": "FRA",
+"rank": 581
+},
+{
+"name": "Alexander Donski",
+"country": "BUL",
+"rank": 582
+},
+{
+"name": "Yasutaka Uchiyama",
+"country": "JPN",
+"rank": 583
+},
+{
+"name": "Cannon Kingsley",
+"country": "USA",
+"rank": 584
+},
+{
+"name": "Goncalo Marques",
+"country": "POR",
+"rank": 585
+},
+{
+"name": "Lorenzo Bocchi",
+"country": "ITA",
+"rank": 586
+},
+{
+"name": "Federico Iannaccone",
+"country": "ITA",
+"rank": 587
+},
+{
+"name": "Carles Hernández",
+"country": "ESP",
+"rank": 588
+},
+{
+"name": "Toufik Sahtali",
+"country": "ALG",
+"rank": 589
+},
+{
+"name": "Lilian Marmousez",
+"country": "FRA",
+"rank": 590
+},
+{
+"name": "Hunter Heck",
+"country": "USA",
+"rank": 591
+},
+{
+"name": "Radu David Turcanu",
+"country": "ROU",
+"rank": 592
+},
+{
+"name": "Bruno Fernandez",
+"country": "BRA",
+"rank": 593
+},
+{
+"name": "Reda Bennani",
+"country": "MAR",
+"rank": 594
+},
+{
+"name": "Alexander Vasilev",
+"country": "BUL",
+"rank": 595
+},
+{
+"name": "Martin Van Der Meerschen",
+"country": "BEL",
+"rank": 596
+},
+{
+"name": "Ignacio Parisca Romera",
+"country": "VEN",
+"rank": 597
+},
+{
+"name": "Nicolas Zanellato",
+"country": "BRA",
+"rank": 598
+},
+{
+"name": "Rudolf Molleker",
+"country": "GER",
+"rank": 599
+},
+{
+"name": "John Hallquist Lithen",
+"country": "SWE",
+"rank": 600
+},
+{
+"name": "Duncan Chan",
+"country": "CAN",
+"rank": 601
+},
+{
+"name": "Michael Antonius",
+"country": "USA",
+"rank": 602
+},
+{
+"name": "Gabriel Ghetu",
+"country": "ROU",
+"rank": 603
+},
+{
+"name": "João Eduardo Schiessl",
+"country": "BRA",
+"rank": 604
+},
+{
+"name": "Andrea De Marchi",
+"country": "ITA",
+"rank": 605
+},
+{
+"name": "Marcel Zieliński",
+"country": "POL",
+"rank": 606
+},
+{
+"name": "Nino Ehrenschneider",
+"country": "GER",
+"rank": 607
+},
+{
+"name": "Paul Inchauspe",
+"country": "FRA",
+"rank": 608
+},
+{
+"name": "Santiago De La Fuente",
+"country": "ARG",
+"rank": 609
+},
+{
+"name": "Jack Anthrop",
+"country": "USA",
+"rank": 610
+},
+{
+"name": "Radu Albot",
+"country": "MDA",
+"rank": 611
+},
+{
+"name": "Yun seong Chung",
+"country": "KOR",
+"rank": 612
+},
+{
+"name": "Bastián Malla",
+"country": "CHI",
+"rank": 613
+},
+{
+"name": "Pierre Delage",
+"country": "FRA",
+"rank": 614
+},
+{
+"name": "Giovanni Oradini",
+"country": "ITA",
+"rank": 615
+},
+{
+"name": "Lorenzo Claverie",
+"country": "ITA",
+"rank": 616
+},
+{
+"name": "Kai Wehnelt",
+"country": "GER",
+"rank": 617
+},
+{
+"name": "Jason Kubler",
+"country": "AUS",
+"rank": 618
+},
+{
+"name": "Andrea Vavassori",
+"country": "ITA",
+"rank": 619
+},
+{
+"name": "Luka Talan Lopatič",
+"country": "SLO",
+"rank": 620
+},
+{
+"name": "Jacob Bradshaw",
+"country": "AUS",
+"rank": 621
+},
+{
+"name": "Dragos Nicolae Madaras",
+"country": "SWE",
+"rank": 622
+},
+{
+"name": "Juan Sebastian Osorio",
+"country": "COL",
+"rank": 623
+},
+{
+"name": "Daniele Rapagnetta",
+"country": "ITA",
+"rank": 624
+},
+{
+"name": "Jordan Thompson",
+"country": "AUS",
+"rank": 625
+},
+{
+"name": "Hyeon Chung",
+"country": "KOR",
+"rank": 626
+},
+{
+"name": "Kristijan Juhas",
+"country": "SRB",
+"rank": 627
+},
+{
+"name": "Stefan Horia Haita",
+"country": "ROU",
+"rank": 628
+},
+{
+"name": "Sanhui Shin",
+"country": "KOR",
+"rank": 629
+},
+{
+"name": "Keegan Rice",
+"country": "CAN",
+"rank": 630
+},
+{
+"name": "Conner Huertas del Pino",
+"country": "PER",
+"rank": 631
+},
+{
+"name": "Noah Lopez",
+"country": "SUI",
+"rank": 632
+},
+{
+"name": "Léo Raquillet",
+"country": "FRA",
+"rank": 633
+},
+{
+"name": "Rafael Tosetto",
+"country": "BRA",
+"rank": 634
+},
+{
+"name": "Dominik Palán",
+"country": "CZE",
+"rank": 635
+},
+{
+"name": "Walid Ahouda",
+"country": "MAR",
+"rank": 636
+},
+{
+"name": "Gianmarco Ferrari",
+"country": "ITA",
+"rank": 637
+},
+{
+"name": "Oscar Jose Gutierrez",
+"country": "ESP",
+"rank": 638
+},
+{
+"name": "Benjamin Pietri",
+"country": "FRA",
+"rank": 639
+},
+{
+"name": "Hikaru Shiraishi",
+"country": "JPN",
+"rank": 640
+},
+{
+"name": "Tai Sach",
+"country": "AUS",
+"rank": 641
+},
+{
+"name": "Pietro Fellin",
+"country": "ITA",
+"rank": 642
+},
+{
+"name": "Nikolai Barsukov",
+"country": "GER",
+"rank": 643
+},
+{
+"name": "Maximilian Marterer",
+"country": "GER",
+"rank": 644
+},
+{
+"name": "Nerman Fatić",
+"country": "BIH",
+"rank": 645
+},
+{
+"name": "Dragos Cazacu",
+"country": "ROU",
+"rank": 646
+},
+{
+"name": "Takuya Kumasaka",
+"country": "JPN",
+"rank": 647
+},
+{
+"name": "Alan Ważny",
+"country": "POL",
+"rank": 648
+},
+{
+"name": "Imanol López Morillo",
+"country": "ESP",
+"rank": 649
+},
+{
+"name": "Aidan McHugh",
+"country": "GBR",
+"rank": 650
+},
+{
+"name": "Sidharth Rawat",
+"country": "IND",
+"rank": 651
+},
+{
+"name": "Alex Rybakov",
+"country": "USA",
+"rank": 652
+},
+{
+"name": "Arvid Nordquist",
+"country": "SWE",
+"rank": 653
+},
+{
+"name": "Pieter De Lange",
+"country": "NED",
+"rank": 654
+},
+{
+"name": "Keshav Chopra",
+"country": "USA",
+"rank": 655
+},
+{
+"name": "Matyáš Černý",
+"country": "CZE",
+"rank": 656
+},
+{
+"name": "Tomasz Berkieta",
+"country": "POL",
+"rank": 657
+},
+{
+"name": "Miles Jones",
+"country": "USA",
+"rank": 658
+},
+{
+"name": "Lorenzo Gagliardo",
+"country": "ARG",
+"rank": 659
+},
+{
+"name": "John Sperle",
+"country": "GER",
+"rank": 660
+},
+{
+"name": "Kokoro Isomura",
+"country": "JPN",
+"rank": 661
+},
+{
+"name": "Samuel Heredia",
+"country": "COL",
+"rank": 662
+},
+{
+"name": "Stefan Palosi",
+"country": "ROU",
+"rank": 663
+},
+{
+"name": "Marlon Vankan",
+"country": "GER",
+"rank": 664
+},
+{
+"name": "Guillaume Dalmasso",
+"country": "FRA",
+"rank": 665
+},
+{
+"name": "Yurii Dzhavakian",
+"country": "UKR",
+"rank": 666
+},
+{
+"name": "Vignesh Gogineni",
+"country": "USA",
+"rank": 667
+},
+{
+"name": "Thomas Fancutt",
+"country": "AUS",
+"rank": 668
+},
+{
+"name": "Herman Hoeyeraal",
+"country": "NOR",
+"rank": 669
+},
+{
+"name": "Ryuki Matsuda",
+"country": "JPN",
+"rank": 670
+},
+{
+"name": "Carles Cordoba",
+"country": "ESP",
+"rank": 671
+},
+{
+"name": "Nicolás Jarry",
+"country": "CHI",
+"rank": 672
+},
+{
+"name": "Josip Šimundža",
+"country": "CRO",
+"rank": 673
+},
+{
+"name": "Manish Sureshkumar",
+"country": "IND",
+"rank": 674
+},
+{
+"name": "Giulio Perego",
+"country": "ITA",
+"rank": 675
+},
+{
+"name": "Rodrigo Alujas",
+"country": "MEX",
+"rank": 676
+},
+{
+"name": "Kosuke Ogura",
+"country": "JPN",
+"rank": 677
+},
+{
+"name": "Orel Kimhi",
+"country": "ISR",
+"rank": 678
+},
+{
+"name": "Naoki Nakagawa",
+"country": "JPN",
+"rank": 679
+},
+{
+"name": "Michele Mecarelli",
+"country": "ITA",
+"rank": 680
+},
+{
+"name": "Franco Ribero",
+"country": "ARG",
+"rank": 681
+},
+{
+"name": "Maxwell McKennon",
+"country": "USA",
+"rank": 682
+},
+{
+"name": "Gabriele Bosio",
+"country": "ITA",
+"rank": 683
+},
+{
+"name": "Timofei Derepasko",
+"country": "RUS",
+"rank": 684
+},
+{
+"name": "Seong chan Hong",
+"country": "KOR",
+"rank": 685
+},
+{
+"name": "Patrick Brady",
+"country": "GBR",
+"rank": 686
+},
+{
+"name": "Ryan Peniston",
+"country": "GBR",
+"rank": 687
+},
+{
+"name": "Samuel Vincent Ruggeri",
+"country": "ITA",
+"rank": 688
+},
+{
+"name": "Pavle Marinkov",
+"country": "AUS",
+"rank": 689
+},
+{
+"name": "Stefano D'Agostino",
+"country": "ITA",
+"rank": 690
+},
+{
+"name": "Mukund Sasikumar",
+"country": "IND",
+"rank": 691
+},
+{
+"name": "David Goffin",
+"country": "BEL",
+"rank": 692
+},
+{
+"name": "Martin Borisiouk",
+"country": "BLR",
+"rank": 693
+},
+{
+"name": "Alejandro Juan Mano",
+"country": "ESP",
+"rank": 694
+},
+{
+"name": "Cyril Vandermeersch",
+"country": "FRA",
+"rank": 695
+},
+{
+"name": "Viacheslav Bielinskyi",
+"country": "UKR",
+"rank": 696
+},
+{
+"name": "Kalin Ivanovski",
+"country": "MKD",
+"rank": 697
+},
+{
+"name": "Marc Polmans",
+"country": "AUS",
+"rank": 698
+},
+{
+"name": "Matyas Fuele",
+"country": "HUN",
+"rank": 699
+},
+{
+"name": "Robert Guna",
+"country": "ROU",
+"rank": 700
+},
+{
+"name": "Gabriele Crivellaro",
+"country": "ITA",
+"rank": 701
+},
+{
+"name": "Wilson Leite",
+"country": "BRA",
+"rank": 702
+},
+{
+"name": "Pawit Sornlaksup",
+"country": "THA",
+"rank": 703
+},
+{
+"name": "Rares Teodor Pieleanu",
+"country": "ROU",
+"rank": 704
+},
+{
+"name": "Daniel Dutra da Silva",
+"country": "BRA",
+"rank": 705
+},
+{
+"name": "Tristan McCormick",
+"country": "USA",
+"rank": 706
+},
+{
+"name": "Stefan Popović",
+"country": "SRB",
+"rank": 707
+},
+{
+"name": "Roger Pascual Ferra",
+"country": "ESP",
+"rank": 708
+},
+{
+"name": "Andrea Collarini",
+"country": "ARG",
+"rank": 709
+},
+{
+"name": "Michael Vrbenský",
+"country": "CZE",
+"rank": 710
+},
+{
+"name": "Michael Bassem Sobhy",
+"country": "EGY",
+"rank": 711
+},
+{
+"name": "Chanyeong Oh",
+"country": "KOR",
+"rank": 712
+},
+{
+"name": "Conor Gannon",
+"country": "IRL",
+"rank": 713
+},
+{
+"name": "Stefan Adrian Andreescu",
+"country": "ROU",
+"rank": 714
+},
+{
+"name": "Mario Gonzalez Fernandez",
+"country": "ESP",
+"rank": 715
+},
+{
+"name": "Bruno Kuzuhara",
+"country": "USA",
+"rank": 716
+},
+{
+"name": "Nico Hipfl",
+"country": "AUT",
+"rank": 717
+},
+{
+"name": "Lorenzo Rottoli",
+"country": "ITA",
+"rank": 718
+},
+{
+"name": "Samir Hamza Reguig",
+"country": "ALG",
+"rank": 719
+},
+{
+"name": "Kuan Shou Chen",
+"country": "TWN",
+"rank": 720
+},
+{
+"name": "Federico Coria",
+"country": "ARG",
+"rank": 721
+},
+{
+"name": "Pedro Rodenas",
+"country": "ESP",
+"rank": 722
+},
+{
+"name": "Nicolás Villalón",
+"country": "CHI",
+"rank": 723
+},
+{
+"name": "Tiago Cação",
+"country": "POR",
+"rank": 724
+},
+{
+"name": "Daniel Salazar",
+"country": "COL",
+"rank": 725
+},
+{
+"name": "Jelle Sels",
+"country": "NED",
+"rank": 726
+},
+{
+"name": "Khololwam Montsi",
+"country": "RSA",
+"rank": 727
+},
+{
+"name": "Andres Santamarta Roig",
+"country": "ESP",
+"rank": 728
+},
+{
+"name": "Joshua Sheehy",
+"country": "USA",
+"rank": 729
+},
+{
+"name": "Pablo Martinez Gomez",
+"country": "ESP",
+"rank": 730
+},
+{
+"name": "Benjamin Willwerth",
+"country": "USA",
+"rank": 731
+},
+{
+"name": "Ryan Colby",
+"country": "USA",
+"rank": 732
+},
+{
+"name": "Nikita Belozertsev",
+"country": "UZB",
+"rank": 733
+},
+{
+"name": "Chase Ferguson",
+"country": "AUS",
+"rank": 734
+},
+{
+"name": "Thilo Behrmann",
+"country": "AUT",
+"rank": 735
+},
+{
+"name": "Andrew Johnson",
+"country": "USA",
+"rank": 736
+},
+{
+"name": "Ryo Tabata",
+"country": "JPN",
+"rank": 737
+},
+{
+"name": "Artur Kukasian",
+"country": "RUS",
+"rank": 738
+},
+{
+"name": "Oskar Brostrom Poulsen",
+"country": "DEN",
+"rank": 739
+},
+{
+"name": "Amir Omarkhanov",
+"country": "KAZ",
+"rank": 740
+},
+{
+"name": "Yusuke Takahashi",
+"country": "JPN",
+"rank": 741
+},
+{
+"name": "Tomás Martínez",
+"country": "ARG",
+"rank": 742
+},
+{
+"name": "Kirill Kivattsev",
+"country": "RUS",
+"rank": 743
+},
+{
+"name": "Gabriele Maria Noce",
+"country": "ITA",
+"rank": 744
+},
+{
+"name": "Aaron Funk",
+"country": "GER",
+"rank": 745
+},
+{
+"name": "Michael Agwi",
+"country": "IRL",
+"rank": 746
+},
+{
+"name": "Axel Nefve",
+"country": "USA",
+"rank": 747
+},
+{
+"name": "Émilien Demanet",
+"country": "BEL",
+"rank": 748
+},
+{
+"name": "Loann Massard",
+"country": "FRA",
+"rank": 749
+},
+{
+"name": "Evan Bynoe",
+"country": "USA",
+"rank": 750
+},
+{
+"name": "Filip Pieczonka",
+"country": "POL",
+"rank": 751
+},
+{
+"name": "Alessandro Pecci",
+"country": "ITA",
+"rank": 752
+},
+{
+"name": "Johan Alexander Rodriguez",
+"country": "COL",
+"rank": 753
+},
+{
+"name": "Aidan Kim",
+"country": "USA",
+"rank": 754
+},
+{
+"name": "Gijs Brouwer",
+"country": "NED",
+"rank": 755
+},
+{
+"name": "George Lazarov",
+"country": "BUL",
+"rank": 756
+},
+{
+"name": "Noah Zamora",
+"country": "USA",
+"rank": 757
+},
+{
+"name": "Karl Friberg",
+"country": "SWE",
+"rank": 758
+},
+{
+"name": "Victor Pagotto",
+"country": "BRA",
+"rank": 759
+},
+{
+"name": "Andreja Petrovic",
+"country": "NOR",
+"rank": 760
+},
+{
+"name": "Nicolas Jadoun",
+"country": "FRA",
+"rank": 761
+},
+{
+"name": "Aristarkh Safonov",
+"country": "RUS",
+"rank": 762
+},
+{
+"name": "Jerry Roddick",
+"country": "USA",
+"rank": 763
+},
+{
+"name": "Yannick Theodor Alexandrescou",
+"country": "FRA",
+"rank": 764
+},
+{
+"name": "Pablo Perez Ramos",
+"country": "ESP",
+"rank": 765
+},
+{
+"name": "Oscar Weightman",
+"country": "GBR",
+"rank": 766
+},
+{
+"name": "Thanapet Chanta",
+"country": "THA",
+"rank": 767
+},
+{
+"name": "S D Prajwal Dev",
+"country": "IND",
+"rank": 768
+},
+{
+"name": "Kuan Yi Lee",
+"country": "TWN",
+"rank": 769
+},
+{
+"name": "Oscar Brown",
+"country": "GBR",
+"rank": 770
+},
+{
+"name": "Andrea Colombo",
+"country": "ITA",
+"rank": 771
+},
+{
+"name": "Noa Vukadin",
+"country": "CRO",
+"rank": 772
+},
+{
+"name": "Kārlis Ozoliņš",
+"country": "LAT",
+"rank": 773
+},
+{
+"name": "Erik Arutiunian",
+"country": "BLR",
+"rank": 774
+},
+{
+"name": "Matt Hulme",
+"country": "AUS",
+"rank": 775
+},
+{
+"name": "Arda Azkara",
+"country": "TUR",
+"rank": 776
+},
+{
+"name": "Keaton Hance",
+"country": "USA",
+"rank": 777
+},
+{
+"name": "Niklas Guttau",
+"country": "GER",
+"rank": 778
+},
+{
+"name": "Michal Krajčí",
+"country": "SVK",
+"rank": 779
+},
+{
+"name": "Volodymyr Iakubenko",
+"country": "UKR",
+"rank": 780
+},
+{
+"name": "Anas Mazdrashki",
+"country": "BUL",
+"rank": 781
+},
+{
+"name": "Sam Ryan Ziegann",
+"country": "AUS",
+"rank": 782
+},
+{
+"name": "Maé Malige",
+"country": "FRA",
+"rank": 783
+},
+{
+"name": "Taisei Ichikawa",
+"country": "JPN",
+"rank": 784
+},
+{
+"name": "Liam Gavrielides",
+"country": "GER",
+"rank": 785
+},
+{
+"name": "Adhithya Ganesan",
+"country": "USA",
+"rank": 786
+},
+{
+"name": "Jesse Flores",
+"country": "CRC",
+"rank": 787
+},
+{
+"name": "Calvin Müller",
+"country": "GER",
+"rank": 788
+},
+{
+"name": "Iannis Miletich",
+"country": "ITA",
+"rank": 789
+},
+{
+"name": "Adrien Gobat",
+"country": "FRA",
+"rank": 790
+},
+{
+"name": "Jakub Nicod",
+"country": "CZE",
+"rank": 791
+},
+{
+"name": "Hayden Jones",
+"country": "AUS",
+"rank": 792
+},
+{
+"name": "Grigory Shebekin",
+"country": "RUS",
+"rank": 793
+},
+{
+"name": "Seydina André",
+"country": "SEN",
+"rank": 794
+},
+{
+"name": "Tianhui Zhang",
+"country": "CHN",
+"rank": 795
+},
+{
+"name": "Stefan Vujic",
+"country": "AUS",
+"rank": 796
+},
+{
+"name": "Shinji Hazawa",
+"country": "JPN",
+"rank": 797
+},
+{
+"name": "Egor Pleshivtsev",
+"country": "RUS",
+"rank": 798
+},
+{
+"name": "Nikola Slavic",
+"country": "SWE",
+"rank": 799
+},
+{
+"name": "Luca Castagnola",
+"country": "ITA",
+"rank": 800
+},
+{
+"name": "Max Dahlin",
+"country": "SWE",
+"rank": 801
+},
+{
+"name": "Kacper Szymkowiak",
+"country": "POL",
+"rank": 802
+},
+{
+"name": "Patrick Maloney",
+"country": "USA",
+"rank": 803
+},
+{
+"name": "Alejandro Garcia Carbajal",
+"country": "ESP",
+"rank": 804
+},
+{
+"name": "Justin Engel",
+"country": "GER",
+"rank": 805
+},
+{
+"name": "Dan Martin",
+"country": "CAN",
+"rank": 806
+},
+{
+"name": "Žiga Šeško",
+"country": "SLO",
+"rank": 807
+},
+{
+"name": "Felipe De Dios",
+"country": "ARG",
+"rank": 808
+},
+{
+"name": "Yuta Tomida",
+"country": "JPN",
+"rank": 809
+},
+{
+"name": "Hoyoung Roh",
+"country": "KOR",
+"rank": 810
+},
+{
+"name": "Uisung Park",
+"country": "KOR",
+"rank": 811
+},
+{
+"name": "Manuel Plunger",
+"country": "ITA",
+"rank": 812
+},
+{
+"name": "Chirag Duhan",
+"country": "IND",
+"rank": 813
+},
+{
+"name": "Alberto Barroso Campos",
+"country": "ESP",
+"rank": 814
+},
+{
+"name": "Ali Yazdani",
+"country": "IRI",
+"rank": 815
+},
+{
+"name": "Johan Oscar Lien",
+"country": "NOR",
+"rank": 816
+},
+{
+"name": "Marc Majdandzic",
+"country": "GER",
+"rank": 817
+},
+{
+"name": "Charles Bertimon",
+"country": "FRA",
+"rank": 818
+},
+{
+"name": "Alexandre Reco",
+"country": "FRA",
+"rank": 819
+},
+{
+"name": "Mert Naci Türker",
+"country": "TUR",
+"rank": 820
+},
+{
+"name": "Taiyo Yamanaka",
+"country": "JPN",
+"rank": 821
+},
+{
+"name": "Fermin Tenti",
+"country": "ARG",
+"rank": 822
+},
+{
+"name": "Daniil Sarksian",
+"country": "ARM",
+"rank": 823
+},
+{
+"name": "Giannicola Misasi",
+"country": "ITA",
+"rank": 824
+},
+{
+"name": "Joao Victor Couto Loureiro",
+"country": "BRA",
+"rank": 825
+},
+{
+"name": "Dominick Mosejczuk",
+"country": "USA",
+"rank": 826
+},
+{
+"name": "Gustavo Ribeiro De Almeida",
+"country": "BRA",
+"rank": 827
+},
+{
+"name": "Nicolas Oliveira",
+"country": "BRA",
+"rank": 828
+},
+{
+"name": "Alex Knaff",
+"country": "LUX",
+"rank": 829
+},
+{
+"name": "Hazem Naw",
+"country": "SYR",
+"rank": 830
+},
+{
+"name": "Bernardo Munk Mesa",
+"country": "ESP",
+"rank": 831
+},
+{
+"name": "Matteo Sciahbasi",
+"country": "ITA",
+"rank": 832
+},
+{
+"name": "Kris Van Wyk",
+"country": "RSA",
+"rank": 833
+},
+{
+"name": "Muhammad Shoaib",
+"country": "PAK",
+"rank": 834
+},
+{
+"name": "Benito Sánchez Martinez",
+"country": "GER",
+"rank": 835
+},
+{
+"name": "Jannik Maute",
+"country": "GER",
+"rank": 836
+},
+{
+"name": "Federico Aguilar Cardozo",
+"country": "URU",
+"rank": 837
+},
+{
+"name": "Arklon Huertas Del Pino Cordova",
+"country": "PER",
+"rank": 838
+},
+{
+"name": "Stijn Paardekooper",
+"country": "NED",
+"rank": 839
+},
+{
+"name": "Noritaka Koizumi",
+"country": "JPN",
+"rank": 840
+},
+{
+"name": "Dimitris Azoidis",
+"country": "GRE",
+"rank": 841
+},
+{
+"name": "Joao Vitor Goncalves Ceolin",
+"country": "BRA",
+"rank": 842
+},
+{
+"name": "Finn Murgett",
+"country": "GBR",
+"rank": 843
+},
+{
+"name": "Yuto Oki",
+"country": "JPN",
+"rank": 844
+},
+{
+"name": "Michiel De Krom",
+"country": "NED",
+"rank": 845
+},
+{
+"name": "Kerem Yilmaz",
+"country": "TUR",
+"rank": 846
+},
+{
+"name": "Lukáš Klein",
+"country": "SVK",
+"rank": 847
+},
+{
+"name": "Arthur Bouquier",
+"country": "FRA",
+"rank": 848
+},
+{
+"name": "Christoph Negritu",
+"country": "GER",
+"rank": 849
+},
+{
+"name": "Ben Jones",
+"country": "GBR",
+"rank": 850
+},
+{
+"name": "Ryan Dickerson",
+"country": "USA",
+"rank": 851
+},
+{
+"name": "Jakub Filip",
+"country": "CZE",
+"rank": 852
+},
+{
+"name": "Denis Klok",
+"country": "RUS",
+"rank": 853
+},
+{
+"name": "Pietro Marino",
+"country": "ITA",
+"rank": 854
+},
+{
+"name": "Jeremy Gschwendtner",
+"country": "GBR",
+"rank": 855
+},
+{
+"name": "Matteo Covato",
+"country": "ITA",
+"rank": 856
+},
+{
+"name": "Giulio Zeppieri",
+"country": "ITA",
+"rank": 857
+},
+{
+"name": "William Manning",
+"country": "USA",
+"rank": 858
+},
+{
+"name": "Alvin Nicholas Tudorica",
+"country": "CAN",
+"rank": 859
+},
+{
+"name": "Jannik Opitz",
+"country": "GER",
+"rank": 860
+},
+{
+"name": "Linus Lagerbohm",
+"country": "FIN",
+"rank": 861
+},
+{
+"name": "Flynn Thomas",
+"country": "SUI",
+"rank": 862
+},
+{
+"name": "Rocco Valente",
+"country": "ARG",
+"rank": 863
+},
+{
+"name": "Amr Elsayed",
+"country": "EGY",
+"rank": 864
+},
+{
+"name": "Nicolas Robert",
+"country": "FRA",
+"rank": 865
+},
+{
+"name": "Taha Baadi",
+"country": "MAR",
+"rank": 866
+},
+{
+"name": "Étienne Donnet",
+"country": "FRA",
+"rank": 867
+},
+{
+"name": "Fryderyk Lechno-Wasiutyński",
+"country": "POL",
+"rank": 868
+},
+{
+"name": "Hanyi Liu",
+"country": "CHN",
+"rank": 869
+},
+{
+"name": "Dominik Reček",
+"country": "CZE",
+"rank": 870
+},
+{
+"name": "Attila Boros",
+"country": "HUN",
+"rank": 871
+},
+{
+"name": "Mathieu Scaglia",
+"country": "FRA",
+"rank": 872
+},
+{
+"name": "David Eichenseher",
+"country": "GER",
+"rank": 873
+},
+{
+"name": "Joshua Charlton",
+"country": "AUS",
+"rank": 874
+},
+{
+"name": "Tadeáš Paroulek",
+"country": "CZE",
+"rank": 875
+},
+{
+"name": "Raffaele Ciurnelli",
+"country": "ITA",
+"rank": 876
+},
+{
+"name": "Markus Mölder",
+"country": "EST",
+"rank": 877
+},
+{
+"name": "Rodrigo Fernandes",
+"country": "POR",
+"rank": 878
+},
+{
+"name": "Olaf Pieczkowski",
+"country": "POL",
+"rank": 879
+},
+{
+"name": "Dmitry Bessonov",
+"country": "RUS",
+"rank": 880
+},
+{
+"name": "Davide Tortora",
+"country": "ITA",
+"rank": 881
+},
+{
+"name": "Strong Kirchheimer",
+"country": "USA",
+"rank": 882
+},
+{
+"name": "Kristjan Tamm",
+"country": "EST",
+"rank": 883
+},
+{
+"name": "Fabrizio Andaloro",
+"country": "ITA",
+"rank": 884
+},
+{
+"name": "Felix Corwin",
+"country": "USA",
+"rank": 885
+},
+{
+"name": "Chen Dong",
+"country": "AUS",
+"rank": 886
+},
+{
+"name": "Mickael Kaouk",
+"country": "FRA",
+"rank": 887
+},
+{
+"name": "Nicolas Moreno De Alboran",
+"country": "USA",
+"rank": 888
+},
+{
+"name": "Matteo Gribaldo",
+"country": "ITA",
+"rank": 889
+},
+{
+"name": "Sergio Luis Hernandez Ramirez",
+"country": "COL",
+"rank": 890
+},
+{
+"name": "Maxim Zhukov",
+"country": "RUS",
+"rank": 891
+},
+{
+"name": "José Pereira",
+"country": "BRA",
+"rank": 892
+},
+{
+"name": "Hiromasa Koyama",
+"country": "JPN",
+"rank": 893
+},
+{
+"name": "Matt Ponchet",
+"country": "FRA",
+"rank": 894
+},
+{
+"name": "Oliver Okonkwo",
+"country": "GBR",
+"rank": 895
+},
+{
+"name": "Shintaro Imai",
+"country": "JPN",
+"rank": 896
+},
+{
+"name": "Dong Ju Kim",
+"country": "KOR",
+"rank": 897
+},
+{
+"name": "Matt Kuhar",
+"country": "USA",
+"rank": 898
+},
+{
+"name": "Fons Van Sambeek",
+"country": "NED",
+"rank": 899
+},
+{
+"name": "Aditya Balsekar",
+"country": "IND",
+"rank": 900
+}
+]
+}
