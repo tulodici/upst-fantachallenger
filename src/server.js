@@ -10,6 +10,7 @@ import { createBot } from './bot.js';
 import { createMockProvider } from './providers/mock.js';
 import { sportsApi365Provider } from './providers/sportsapi365.js';
 import { createManualProvider } from './providers/manual.js';
+import { syncManualData } from './syncData.js';
 import { validateInitData, teamNameFor } from './telegramAuth.js';
 import { seedDemo } from './demo.js';
 
@@ -177,6 +178,7 @@ export async function createApp(config = loadConfig(), overrides = {}) {
       await bot.setup({ webhookUrl: `${config.publicUrl}/telegram/webhook/${config.webhookSecret}`, secret: config.webhookSecret }).catch((e) => console.error('bot setup', e.message));
     }
     await core.reconcileProvider().catch((e) => console.error('reconcileProvider', e));
+    if (provider.name === 'manual' && !overrides.noSync) await syncManualData({ core, db, bot }).catch((e) => { console.error('syncManualData', e); return bot.notifyAdmins(`❌ Sincronizzazione dati fallita: ${e.message}`); });
     if (!overrides.noScheduler) {
       timer = setInterval(() => core.tick().catch((e) => console.error('tick', e)), 60_000);
       core.tick().catch((e) => console.error('tick', e));

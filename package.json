@@ -8,6 +8,7 @@
   "scripts": {
     "start": "node src/server.js",
     "dev": "MOCK_API=1 DEV_AUTH=1 DEMO_SEED=1 FAKE_NOW=2026-11-23T09:00:00Z node src/server.js",
+    "check": "node scripts/check-data.js",
     "test": "node --test --no-warnings \"test/*.test.js\""
   },
   "dependencies": {

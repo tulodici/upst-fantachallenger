@@ -59,3 +59,53 @@ test('provider manuale: riusa gli id dei giocatori gia\' presenti (stesso nome)'
   assert.equal((await t.db.get("SELECT reached FROM tournament_results WHERE player_id = '12345'")).reached, 'finalist');
   assert.equal((await t.db.get("SELECT pos FROM rankings WHERE player_id = '12345'")).pos, 100);
 });
+
+import { validateDraws, validateResults } from '../src/validate.js';
+import { syncManualData } from '../src/syncData.js';
+
+const mk = (n, seed) => Array.from({ length: n }, (_, i) => ({ name: `Gioc ${i}`, country: 'ITA', seed: i < seed ? i + 1 : null }));
+
+test('controlli: tabellone valido, teste di serie mancanti o duplicate, nomi ripetuti', () => {
+  assert.deepEqual(validateDraws({ tournaments: [{ id: 'a', name: 'A', draw: mk(32, 8) }] }).errors, []);
+  assert.match(validateDraws({ tournaments: [{ id: 'a', name: 'A', draw: mk(32, 0) }] }).errors[0], /nessuna testa di serie/);
+  const dup = mk(32, 8); dup[9].seed = 3;
+  assert.match(validateDraws({ tournaments: [{ id: 'a', name: 'A', draw: dup }] }).errors.join(), /duplicate/);
+  const same = mk(32, 8); same[20].name = same[2].name;
+  assert.match(validateDraws({ tournaments: [{ id: 'a', name: 'A', draw: same }] }).errors.join(), /ripetuti/);
+  assert.match(validateDraws({ tournaments: [{ id: 'a', name: 'A', draw: mk(31, 8) }] }).errors.join(), /posti/);
+});
+
+test('controlli: risultati con nomi fuori dal tabellone o ripetuti', () => {
+  const draws = new Map([['a', new Set(['ana', 'bo', 'cy', 'di'])]]);
+  const ok = { tournaments: [{ id: 'a', winner: 'Ana', finalist: 'Bo', semifinalists: ['Cy', 'Di'] }] };
+  assert.deepEqual(validateResults(ok, draws).errors, []);
+  assert.match(validateResults({ tournaments: [{ id: 'a', winner: 'Ana', finalist: 'Bo', semifinalists: ['Cy', 'Zed'] }] }, draws).errors.join(), /non è nel tabellone/);
+  assert.match(validateResults({ tournaments: [{ id: 'a', winner: 'Ana', finalist: 'Ana', semifinalists: ['Cy', 'Di'] }] }, draws).errors.join(), /diversi/);
+});
+
+test('sync: dati non validi (ranking corto, tabellone da 8 posti) vengono bloccati e segnalati', async () => {
+  const dir = await dataDir();
+  const t = await makeCore({ provider: createManualProvider({ dir }), startAt: romeToUtc('2026-12-28', 9, 0) });
+  const bot = { notifyAdmins: async (x) => t.sent.push({ admin: true, text: x }) };
+  const r = (await syncManualData({ core: t.core, db: t.db, bot, dir })).join('\n');
+  assert.match(r, /Ranking NON importato/);
+  assert.match(r, /Tabelloni 2026-12-28 NON importati/);
+  assert.equal((await t.db.get('SELECT COUNT(*) AS n FROM tournaments')).n, 0);
+  assert.ok(t.sent.some((m) => m.admin && /Dati aggiornati/.test(m.text)));
+});
+
+test('sync: dati validi importati una sola volta, con riepilogo agli admin', async () => {
+  const dir = await mkdtemp(path.join(tmpdir(), 'fc-ok-'));
+  await mkdir(path.join(dir, 'draws'));
+  const names = Array.from({ length: 900 }, (_, i) => `Gioc Num${i}`);
+  await writeFile(path.join(dir, 'ranking.json'), JSON.stringify({ asOf: '2026-12-28', players: names.map((name, i) => ({ name, country: 'ITA', rank: i + 1 })) }));
+  const draw = names.slice(300, 332).map((name, i) => ({ name, country: 'ITA', seed: i < 8 ? i + 1 : i === 31 ? 'Q' : null }));
+  await writeFile(path.join(dir, 'draws', '2026-12-28.json'), JSON.stringify({ tournaments: [{ id: 'canberra', name: 'Canberra', draw }] }));
+  const t = await makeCore({ provider: createManualProvider({ dir }), startAt: romeToUtc('2026-12-28', 9, 0) });
+  const bot = { notifyAdmins: async (x) => t.sent.push({ admin: true, text: x }) };
+  const r1 = (await syncManualData({ core: t.core, db: t.db, bot, dir })).join('\n');
+  assert.match(r1, /Ranking importato: 900/);
+  assert.match(r1, /Canberra: 32 giocatori, 8 teste di serie, 1 qualificati/);
+  assert.equal((await t.db.get('SELECT COUNT(*) AS n FROM tournaments')).n, 1);
+  assert.equal((await syncManualData({ core: t.core, db: t.db, bot, dir })).length, 0);
+});
