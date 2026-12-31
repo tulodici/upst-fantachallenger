@@ -45,6 +45,10 @@ export async function createApp(config = loadConfig(), overrides = {}) {
   const api = createApiClient({ db, clock, notifyAdmins: bot.notifyAdmins, limit: config.apiLimit, ...(overrides.apiOptions ?? {}) });
   const provider = overrides.provider ?? (config.mockApi ? createMockProvider() : process.env.DATA_PROVIDER === 'sportsapi365' ? sportsApi365Provider : createManualProvider());
   const core = createCore({ db, provider, api, bot, clock, config });
+  if (provider.name === 'manual') { // dopo /azzera i tornei dei file dati (calendario, tabelloni) rientrano subito
+    const resetSeason = core.resetSeason;
+    core.resetSeason = async (actor) => { const r = await resetSeason(actor); await syncManualData({ core, db, bot }); return r; };
+  }
 
   async function authenticate(req) {
     let tg;

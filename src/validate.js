@@ -27,6 +27,7 @@ export function validateDraws(data, rankedNames = new Set()) {
     if (ids.has(t.id)) errors.push(`${tag}: id duplicato`);
     ids.add(t.id);
     const draw = t.draw ?? [];
+    if (draw.length === 0) { warnings.push(`${tag}: solo calendario, tabellone non ancora disponibile`); continue; }
     const real = draw.filter((p) => p.name && !isBye(p));
     if (draw.length % 2 !== 0 || draw.length < 16 || draw.length > 64) errors.push(`${tag}: tabellone di ${draw.length} posti (attesi pari, 16-64)`);
     const dupes = real.map((p) => slug(p.name)).filter((s, i, a) => a.indexOf(s) !== i);

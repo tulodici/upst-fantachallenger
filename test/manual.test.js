@@ -122,3 +122,16 @@ test('resetSeason: elimina squadre e tornei ma conserva giocatori e ranking', as
   assert.equal((await t.db.get('SELECT COUNT(*) AS n FROM rankings')).n, 8);
   assert.equal((await t.db.get("SELECT COUNT(*) AS n FROM meta WHERE k LIKE 'manual:%'")).n, 0);
 });
+
+test('calendario senza tabelloni: i tornei compaiono "in programma" e il tabellone vero li sostituisce', async () => {
+  const dir = await dataDir();
+  await writeFile(path.join(dir, 'draws', '2027-01-04.json'), JSON.stringify({ tournaments: [{ id: 'canberra', name: 'Canberra', location: 'Australia', draw: [] }] }));
+  assert.deepEqual(validateDraws({ tournaments: [{ id: 'canberra', name: 'Canberra', draw: [] }] }).errors, []);
+  const t = await makeCore({ provider: createManualProvider({ dir }), startAt: romeToUtc('2026-12-31', 22, 0) });
+  await t.core.importRanking({ asWeek: '2026-12-28' });
+  await t.core.importDraws('2027-01-04');
+  const next = await t.core.nextWeekTournaments();
+  assert.equal(next.weekStart, '2027-01-04');
+  assert.equal(next.tournaments[0].status, 'scheduled');
+  assert.equal(next.tournaments[0].participants.length, 0);
+});

@@ -253,7 +253,7 @@ function viewTeam() {
 
 // ------------------------------------------------------------------ Tornei (RG-13..RG-15)
 const ROUND = { winner: ['🏆', 'Vincitore'], finalist: ['🥈', 'Finalista'], semifinalist: ['🥉', 'Semifinalista'] };
-const statusLabel = { scheduled: 'Programmato', in_progress: 'In corso', concluded: 'Concluso', cancelled: 'Annullato' };
+const statusLabel = { scheduled: 'In programma', in_progress: 'In corso', concluded: 'Concluso', cancelled: 'Annullato' };
 
 function participantsBlock(t) {
   if (!t.participants?.length) return null;
@@ -278,7 +278,7 @@ function tournamentCard(t, { stars = false } = {}) {
     t.location ? h('div', { class: 'small' }, t.location) : null,
     res.length ? h('div', { class: 'podium' }, ...res.map((r) => h('div', {}, `${ROUND[r.reached][0]} ${r.name}`, r.starred ? ' ⭐' : ''))) : null,
     mineBlock(t),
-    participantsBlock(t));
+    participantsBlock(t) ?? (t.status === 'scheduled' ? h('div', { class: 'small', style: 'margin-top:6px' }, 'Tabellone in arrivo: i partecipanti compaiono la domenica.') : null));
 }
 
 function viewTournaments() {
