@@ -33,7 +33,7 @@ test('API HTTP: auth, iscrizione, rosa, classifica, admin', async () => {
 
     r = await call('/api/players?mode=captain', { user: 1 });
     assert.equal(r.body.players[0].pos, 201);
-    assert.equal(r.body.players.at(-1).pos, 900);
+    assert.equal(r.body.players.at(-1).pos, 950);
 
     assert.equal((await call('/api/register', { user: 1, method: 'POST', body: { captainId: 'p10' } })).status, 422);
     r = await call('/api/register', { user: 1, method: 'POST', body: { captainId: 'p450' } });

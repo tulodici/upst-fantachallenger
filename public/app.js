@@ -51,7 +51,7 @@ async function loadState() {
   S.state = await api('/api/state');
   S.loading = false;
 }
-async function getPlayers(mode) { // solo capitano: lista 201–900
+async function getPlayers(mode) { // solo capitano: lista 201–1000
   const key = `${mode}:${S.state.weekStart}`;
   if (!S.players[key]) S.players[key] = (await api(`/api/players?mode=${mode}`)).players;
   return S.players[key];
@@ -78,7 +78,7 @@ function openRules() {
   document.body.append(back);
 }
 
-// ------------------------------------------------------------------ selettore capitano (201–900)
+// ------------------------------------------------------------------ selettore capitano (201–1000)
 async function openPicker({ title, mode, onPick }) {
   const players = await getPlayers(mode);
   const back = h('div', { class: 'sheet-back', onClick: (e) => e.target === back && back.remove() });
@@ -147,7 +147,7 @@ function viewWelcome() {
   const go = h('button', { class: 'btn', disabled: true }, 'Conferma e inizia');
 
   chosenBox.addEventListener('click', () => openPicker({
-    title: 'Scegli il capitano (201°–900°)', mode: 'captain',
+    title: 'Scegli il capitano (201°–1000°)', mode: 'captain',
     onPick: (p) => {
       chosen = p;
       chosenBox.className = 'slot captain';
@@ -195,7 +195,7 @@ function viewTeam() {
   }
   function renewCaptain() {
     openPicker({
-      title: 'Scegli il nuovo capitano (201°–900°)', mode: 'captain',
+      title: 'Scegli il nuovo capitano (201°–1000°)', mode: 'captain',
       onPick: async (p) => {
         if (!(await confirmDialog(`${p.name} sarà il tuo capitano per ${st.captainWeeks} settimane e non potrà essere cambiato prima della scadenza. Confermi?`))) return;
         try { S.state = await api('/api/captain', { method: 'PUT', body: { captainId: p.id } }); render(); } catch (e) { toast(e.message); }

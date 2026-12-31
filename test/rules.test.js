@@ -33,11 +33,11 @@ test('validazione della rosa per torneo', () => {
   assert.equal(validatePicks(['a', 'd'], { tournaments }).ok, true);
 });
 
-test('RL-04: capitano tra 201 e 900', () => {
+test('RL-04: capitano tra 201 e 1000', () => {
   assert.equal(isCaptainEligible(200), false);
   assert.equal(isCaptainEligible(201), true);
-  assert.equal(isCaptainEligible(900), true);
-  assert.equal(isCaptainEligible(901), false);
+  assert.equal(isCaptainEligible(1000), true);
+  assert.equal(isCaptainEligible(1001), false);
 });
 
 test('RL-17/RL-20: punteggio e raddoppio capitano', () => {

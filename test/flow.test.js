@@ -27,9 +27,9 @@ test('flusso completo di una settimana', async () => {
   assert.equal(ctx.open, true);
   assert.equal(ctx.refWeek, W0);
 
-  // Registrazione: capitano 201–900 (RL-04)
+  // Registrazione: capitano 201–1000 (RL-04)
   await assert.rejects(core.register({ telegramId: '1', teamName: 'A', captainId: 'p150' }), /201/);
-  await assert.rejects(core.register({ telegramId: '1', teamName: 'A', captainId: 'p901' }), /201/);
+  await assert.rejects(core.register({ telegramId: '1', teamName: 'A', captainId: 'p951' }), /201/);
   const a = await core.register({ telegramId: '1', teamName: 'Alice', captainId: 'p300' });
   await assert.rejects(core.register({ telegramId: '1', teamName: 'A', captainId: 'p301' }), /già iscritto/);
   const b = await core.register({ telegramId: '2', teamName: 'Alice', captainId: 'p500' }); // nome duplicato ammesso (RL-24)
@@ -52,7 +52,7 @@ test('flusso completo di una settimana', async () => {
   assert.deepEqual(saved.players.map((p) => p.tournamentId), opts.map((t) => t.id));
   await core.saveRoster(a, [x1b]); // modificabile piu' volte, anche con meno giocatori (RL-13)
   await core.saveRoster(a, [x1, x2]);
-  assert.equal((await core.listPlayers(await core.context())).at(0).pos, 201); // lista capitano 201-900
+  assert.equal((await core.listPlayers(await core.context())).at(0).pos, 201); // lista capitano 201-1000
   assert.equal((await core.getState(a)).tournaments.length, 2);
 
   // Chiusura martedi' 15:00: nessuna modifica e snapshot immutabile (RT-14, RT-16)

@@ -59,7 +59,7 @@ export function createCore({ db, provider, api, bot, clock, config = {} }) {
 
   // ---------------------------------------------------------------- lista giocatori (My Team)
 
-  /** Lista del solo capitano (201-900). La rosa settimanale si sceglie dai partecipanti ai tornei: vedi pickOptions. */
+  /** Lista del solo capitano (201-1000). La rosa settimanale si sceglie dai partecipanti ai tornei: vedi pickOptions. */
   async function listPlayers(ctx) {
     if (!ctx.refWeek) return [];
     return db.all(
@@ -118,7 +118,7 @@ export function createCore({ db, provider, api, bot, clock, config = {} }) {
     const ctx = await context();
     const pos = (await refPositions(ctx, [captainId])).get(captainId);
     if (!isCaptainEligible(pos)) {
-      throw new AppError('CAPTAIN_NOT_ELIGIBLE', 'Il capitano deve essere tra la 201ª e la 900ª posizione del ranking', 422);
+      throw new AppError('CAPTAIN_NOT_ELIGIBLE', 'Il capitano deve essere tra la 201ª e la 1000ª posizione del ranking', 422);
     }
     const now = clock();
     try {
@@ -141,7 +141,7 @@ export function createCore({ db, provider, api, bot, clock, config = {} }) {
     const last = terms[terms.length - 1];
     if (last && termEnd(last.start_week) > ctx.weekStart) throw new AppError('CAPTAIN_ACTIVE', 'Il tuo Capitano è ancora in carica', 409);
     const pos = (await refPositions(ctx, [captainId])).get(captainId);
-    if (!isCaptainEligible(pos)) throw new AppError('CAPTAIN_NOT_ELIGIBLE', 'Il capitano deve essere tra la 201ª e la 900ª posizione del ranking', 422);
+    if (!isCaptainEligible(pos)) throw new AppError('CAPTAIN_NOT_ELIGIBLE', 'Il capitano deve essere tra la 201ª e la 1000ª posizione del ranking', 422);
     const start = ctx.open ? ctx.weekStart : addDays(ctx.weekStart, 7);
     if (start === ctx.weekStart && (await currentRoster(user, ctx)).ids.includes(captainId)) {
       throw new AppError('CAPTAIN_IN_ROSTER', 'Questo giocatore è già nella tua rosa: toglilo prima dalla rosa', 422);
