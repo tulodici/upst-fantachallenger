@@ -104,6 +104,11 @@ export async function createApp(config = loadConfig(), overrides = {}) {
         }
       }
 
+      if (p === '/api/team-name' && m === 'PUT') {
+        const body = await readJson(req);
+        const user = await core.renameTeam(auth.user, body.teamName);
+        return send(res, 200, await core.getState(user));
+      }
       if (p === '/api/captain' && m === 'PUT') {
         const body = await readJson(req);
         const user = await core.changeCaptain(auth.user, String(body.captainId ?? ''));

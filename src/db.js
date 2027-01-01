@@ -68,6 +68,8 @@ export async function openDb({ databaseUrl, sqlitePath = ':memory:' } = {}) {
   const db = databaseUrl ? await openPg(databaseUrl) : await openSqlite(sqlitePath);
   const pk = db.dialect === 'pg' ? 'SERIAL PRIMARY KEY' : 'INTEGER PRIMARY KEY AUTOINCREMENT';
   for (const stmt of SCHEMA) await db.run(stmt.replaceAll('{{PK}}', pk));
+  // Migrazione: nome squadra personalizzato (modificabile una sola volta). Se la colonna esiste già l'errore è atteso.
+  try { await db.run('ALTER TABLE users ADD COLUMN team_name_edited INTEGER NOT NULL DEFAULT 0'); } catch { /* già presente */ }
   return db;
 }
 

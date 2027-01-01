@@ -78,6 +78,25 @@ function openRules() {
   document.body.append(back);
 }
 
+// ------------------------------------------------------------------ nome squadra (modificabile una volta)
+function openRename() {
+  const back = h('div', { class: 'sheet-back', onClick: (e) => e.target === back && back.remove() });
+  const input = h('input', { type: 'text', maxlength: 30, value: S.state.user.teamName, placeholder: 'Nome squadra', style: 'width:100%;padding:11px 12px;border-radius:12px;border:1px solid var(--border);background:var(--bg2);color:var(--text);font:inherit;margin-top:10px' });
+  const save = h('button', { class: 'btn', style: 'margin-top:12px;width:100%' }, 'Salva nome');
+  save.onclick = async () => {
+    const name = input.value.trim();
+    if (!(await confirmDialog(`Cambiare il nome in "${name}"? Potrai farlo una sola volta.`))) return;
+    save.disabled = true;
+    try { S.state = await api('/api/team-name', { method: 'PUT', body: { teamName: name } }); back.remove(); render(); toast('Nome squadra aggiornato'); }
+    catch (e) { toast(e.message); save.disabled = false; }
+  };
+  back.append(h('div', { class: 'sheet' },
+    h('header', {}, h('div', { class: 'row spread' }, h('h2', {}, 'Nome squadra'), h('button', { class: 'link', onClick: () => back.remove() }, 'Annulla')),
+      h('div', { class: 'small' }, 'Il nome predefinito è il tuo nome Telegram. Puoi cambiarlo una sola volta (2–30 caratteri).'), input, save)));
+  document.body.append(back);
+  input.focus(); input.select();
+}
+
 // ------------------------------------------------------------------ selettore capitano (201–1000)
 async function openPicker({ title, mode, onPick }) {
   const players = await getPlayers(mode);
@@ -224,7 +243,7 @@ function viewTeam() {
 
   return h('div', { class: 'page' },
     h('div', { class: 'hero' },
-      h('div', { class: 'grow' }, h('div', { class: 'muted' }, 'La tua squadra'), h('h1', { class: 'ellipsis' }, st.user.teamName)),
+      h('div', { class: 'grow' }, h('div', { class: 'muted' }, 'La tua squadra'), h('h1', { class: 'ellipsis' }, st.user.teamName), st.user.teamNameEdited ? null : h('button', { class: 'link small', style: 'margin-top:4px', onClick: openRename }, '✏️ Modifica nome (una sola volta)')),
       h('div', { class: 'points' }, h('b', {}, st.points.total), h('span', { class: 'muted' }, 'punti')),
     ),
     h('div', { class: `status ${open ? 'open' : 'closed'}` }, h('span', { class: 'dot' }),

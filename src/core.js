@@ -82,12 +82,23 @@ export function createCore({ db, provider, bot, clock, config = {} }) {
   }
 
   async function touchTeamName(user, teamName) {
-    if (user && user.team_name !== teamName) {
+    if (user && !user.team_name_edited && user.team_name !== teamName) {
       await db.run('UPDATE users SET team_name = ? WHERE id = ?', [teamName, user.id]);
       user.team_name = teamName;
     }
   }
 
+
+  /** Il nome squadra predefinito è quello Telegram; l'utente può cambiarlo UNA sola volta. */
+  async function renameTeam(user, rawName) {
+    if (user.team_name_edited) throw new AppError('TEAM_NAME_LOCKED', 'Hai già modificato il nome della squadra', 409);
+    const name = String(rawName ?? '').replace(/[\u0000-\u001f\u007f<>]/g, ' ').replace(/\s+/g, ' ').trim();
+    if (name.length < 2 || name.length > 30) throw new AppError('TEAM_NAME_INVALID', 'Il nome deve avere tra 2 e 30 caratteri', 422);
+    if (name === user.team_name) throw new AppError('TEAM_NAME_SAME', 'È già il nome attuale: scrivine uno diverso', 422);
+    await db.run('UPDATE users SET team_name = ?, team_name_edited = 1 WHERE id = ?', [name, user.id]);
+    user.team_name = name; user.team_name_edited = 1;
+    return user;
+  }
 
   // ---------------------------------------------------------------- mandati del Capitano (12 settimane)
 
@@ -508,7 +519,7 @@ export function createCore({ db, provider, bot, clock, config = {} }) {
     const registeredAfterClose = new Date(user.registered_at) >= ctx.closes;
     return {
       ...base,
-      user: { teamName: user.team_name, registeredAt: user.registered_at },
+      user: { teamName: user.team_name, teamNameEdited: !!user.team_name_edited, registeredAt: user.registered_at },
       captain: cap,
       captainUpcoming,
       captainExpired,
@@ -987,7 +998,7 @@ export function createCore({ db, provider, bot, clock, config = {} }) {
   }
 
   return {
-    context, listPlayers, pickOptions, register, findUser, touchTeamName, saveRoster, getState, snapshotWeek, ensureSnapshots,
+    context, listPlayers, pickOptions, register, findUser, touchTeamName, renameTeam, saveRoster, getState, snapshotWeek, ensureSnapshots,
     recomputePoints, standings, completedTournaments, inProgressTournaments, nextWeekTournaments,
     importRanking, importDraws, importResults, sendReminders, dueJobs, runJob, defaultKey, tick,
     adminSetResults, adminStatus, adminPicksReport, deleteAllTeams, resetSeason, changeCaptain, audit, windowPayload, dayOfWeekOf, reconcileProvider,
