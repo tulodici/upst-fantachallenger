@@ -9,7 +9,7 @@ Stack: Node 22 senza framework (backend HTTP + job schedulati), PostgreSQL, fron
 1. **Scegli il Capitano.** Un giocatore tra il 201° e il 1000° del ranking ATP, in carica per 12 settimane dalla scelta (poi se ne sceglie un altro), con punti ×3.
 2. **Ogni settimana scegli un giocatore per torneo** tra i partecipanti di ciascun Challenger in programma.
 3. **Bonus Underdog.** Un giocatore non testa di serie vale punti ×2 (non cumulabile con il Capitano).
-4. **Finestra di scelta.** Da lunedì 00:01 a martedì 15:00 (ora italiana); poi la rosa è congelata.
+4. **Finestra di scelta.** Da lunedì 00:01 a martedì 23:59 (ora italiana); poi la rosa è congelata.
 5. **Punti.** Vincitore 10 · Finalista 5 · Semifinalista 2.
 
 Il testo ufficiale è in `public/app.js` (`regolamento()`) ed è lo stesso mostrato dal comando `/help` del bot.
@@ -54,7 +54,7 @@ Il provider predefinito è **manuale**: classifica, tabelloni e risultati stanno
 | Lunedì 12:00 | `results` (settimana prima) e `ranking` | importa risultati e classifica |
 | Lunedì dalle 18:00 | `reminder` | promemoria a chi ha la rosa incompleta |
 | Martedì 08:00 | `recheck`, `datacheck` | completa i risultati mancanti e avvisa se mancano |
-| Martedì 15:00 | `close` | snapshot delle rose e calcolo dei punti |
+| Martedì 23:59 | `close` | snapshot delle rose e calcolo dei punti |
 
 I file vengono compilati ogni settimana da tre attività programmate (domenica sera, lunedì mattina, martedì mattina) che fanno commit, push e deploy.
 
@@ -63,7 +63,7 @@ I file vengono compilati ogni settimana da tre attività programmate (domenica s
 | Area | Dove |
 |---|---|
 | Regole (punti, bonus, validazione), condivise con il frontend | `shared/rules.js` |
-| Finestra lun 00:01 – mar 15:00, Europe/Rome | `src/time.js` |
+| Finestra lun 00:01 – mar 23:59, Europe/Rome | `src/time.js` |
 | Rose, partecipanti, punti, classifica, import, scheduler, report Excel | `src/core.js` |
 | Writer XLSX senza dipendenze | `src/xlsx.js` |
 | Provider dati (manuale; finto per sviluppo e test) | `src/providers/` |

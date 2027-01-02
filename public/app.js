@@ -66,7 +66,7 @@ function regolamento() {
     li('Scegli il Capitano.', 'Il Capitano deve essere un giocatore fuori dalla top-200 ATP e resterà nella tua squadra per ', b('12 settimane'), '. I suoi punti sono moltiplicati ', b('×3'), '. Al termine potrai sceglierne un altro.'),
     li('Ogni settimana scegli un giocatore per torneo.', 'Per ogni torneo Challenger in programma scegli un partecipante su cui puntare.'),
     li('Bonus Underdog.', 'Se scegli un giocatore che non è testa di serie (riquadro x2) i punti che ottiene saranno moltiplicati ', b('x2'), '.'),
-    li('Finestra di scelta.', 'Puoi selezionare i tuoi giocatori da lunedì alle 00:01 fino a martedì alle 15:00 (ora italiana). Poi la rosa sarà congelata fino alla settimana successiva.'),
+    li('Finestra di scelta.', 'Puoi selezionare i tuoi giocatori da lunedì alle 00:01 fino a martedì alle 23:59 (ora italiana). Poi la rosa sarà congelata fino alla settimana successiva.'),
     li('Distribuzione punti.', 'Vincitore ', b('10'), ', Finalista ', b('5'), ', Semifinalista ', b('2'), '.'),
   );
 }

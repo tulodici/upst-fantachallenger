@@ -840,7 +840,7 @@ export function createCore({ db, provider, bot, clock, config = {} }) {
     for (const u of todo) {
       const ok = await bot.sendMessage(
         u.telegram_id,
-        `🎾 Hai scelto ${filledOf(u)} giocatori su ${total} tornei. La finestra chiude martedì alle 15:00: apri l'app e completa la rosa!`,
+        `🎾 Hai scelto ${filledOf(u)} giocatori su ${total} tornei. La finestra chiude martedì alle 23:59: apri l'app e completa la rosa!`,
         { openApp: true },
       );
       if (ok) sent++;
@@ -908,7 +908,7 @@ export function createCore({ db, provider, bot, clock, config = {} }) {
       if (at(0, 8)) due.push(['datacheck', `draws:${W}`]);
       if (at(1, 8)) due.push(['datacheck', `results:${prev}`]);
     }
-    if (at(1, 15)) due.push(['close', W]);
+    if (at(1, 23, 59)) due.push(['close', W]);
     return due;
   }
 

@@ -54,10 +54,10 @@ test('flusso completo di una settimana', async () => {
   assert.equal((await core.listPlayers(await core.context())).at(0).pos, 201); // lista capitano 201-1000
   assert.equal((await core.getState(a)).tournaments.length, 2);
 
-  // Chiusura martedi' 15:00: nessuna modifica e snapshot immutabile (RT-14, RT-16)
-  h.at('2026-11-24', 14, 59);
+  // Chiusura martedi' 23:59: nessuna modifica e snapshot immutabile (RT-14, RT-16)
+  h.at('2026-11-24', 23, 58);
   await core.saveRoster(a, [x1, x2]);
-  h.at('2026-11-24', 15, 1);
+  h.at('2026-11-25', 0, 1);
   await assert.rejects(core.saveRoster(a, [x1]), (e) => e.code === 'WINDOW_CLOSED');
   await core.ensureSnapshots();
   const snap = await db.all('SELECT player_id, ref_pos FROM roster_snapshots WHERE user_id = ? ORDER BY ref_pos', [a.id]);
@@ -124,7 +124,7 @@ test('rosa non compilata resta vuota e il capitano segna comunque (RL-07, RL-14)
   await bootstrap(h);
   h.at(W, 9, 0);
   const u = await h.core.register({ telegramId: '9', teamName: 'Vuoto', captainId: 'p700' });
-  h.at('2026-11-24', 16, 0);
+  h.at('2026-11-25', 0, 30);
   await h.core.ensureSnapshots();
   await h.core.adminSetResults('admin', { tournamentId: `t-${W}-1`, results: [{ playerId: 'p700', reached: 'winner' }] });
   assert.equal((await h.core.getState(u)).points.total, 30);
@@ -156,9 +156,9 @@ test('calendario operativo: job dovuti (Europe/Rome)', async () => {
   assert.ok(names('2026-11-23', 12, 0).includes(`ranking:${W}`));
   assert.ok(names('2026-11-23', 18, 0).includes(`reminder:${W}`));
   assert.ok(names('2026-11-24', 8, 0).includes(`recheck:${W0}`));
-  assert.ok(!names('2026-11-24', 14, 59).includes(`close:${W}`));
-  assert.ok(names('2026-11-24', 15, 0).includes(`close:${W}`));
-  assert.ok(!names('2026-11-24', 15, 0).includes(`reminder:${W}`)); // niente promemoria a finestra chiusa
+  assert.ok(!names('2026-11-24', 23, 58).includes(`close:${W}`));
+  assert.ok(names('2026-11-24', 23, 59).includes(`close:${W}`));
+  assert.ok(!names('2026-11-24', 23, 59).includes(`reminder:${W}`)); // niente promemoria a finestra chiusa
 });
 
 test('job: retry limitati e fallimenti segnalati all\'admin (RT-27)', async () => {
@@ -206,7 +206,7 @@ test('tornei completati: scelta dell\'utente e punti ottenuti', async () => {
   const a = opts[0].participants.find((p) => p.playerId !== 'p700').playerId;
   const b = opts[1].participants.find((p) => p.playerId !== 'p700').playerId;
   await h.core.saveRoster(u, [a, b]);
-  h.at('2026-11-24', 16, 0);
+  h.at('2026-11-25', 0, 30);
   await h.core.ensureSnapshots();
   await h.core.adminSetResults('admin', { tournamentId: opts[0].id, results: [{ playerId: a, reached: 'finalist' }, { playerId: 'p700', reached: 'winner' }] });
   await h.core.adminSetResults('admin', { tournamentId: opts[1].id, results: [{ playerId: 'p1', reached: 'winner' }] });
@@ -228,7 +228,7 @@ test('report admin: cartella XLSX con la struttura del foglio UPST', async () =>
   const opts = await h.core.pickOptions(await h.core.context());
   const a = opts[0].participants.find((p) => p.playerId !== 'p700').playerId;
   await h.core.saveRoster(u, [a]);
-  h.at('2026-11-24', 16, 0);
+  h.at('2026-11-25', 0, 30);
   await h.core.ensureSnapshots();
   await h.core.adminSetResults('admin', { tournamentId: opts[0].id, results: [{ playerId: a, reached: 'winner' }] });
   const { xlsx, rows, tournaments } = await h.core.adminPicksReport();
@@ -257,7 +257,7 @@ test('bonus underdog x2: solo per giocatori senza testa di serie, non cumulabile
   const s3 = await h.core.register({ telegramId: '52', teamName: 'Capitano', captainId: 'p302' });
   await h.core.saveRoster(s1, ['p301']);
   await h.core.saveRoster(s2, ['p302']);
-  h.at('2026-11-24', 16, 0);
+  h.at('2026-11-25', 0, 30);
   await h.core.ensureSnapshots();
   await h.core.adminSetResults('admin', { tournamentId: 'tb', results: [{ playerId: 'p302', reached: 'winner' }, { playerId: 'p301', reached: 'finalist' }, { playerId: 'p5', reached: 'semifinalist' }, { playerId: 'p6', reached: 'semifinalist' }] });
   const pts = Object.fromEntries((await h.core.standings()).map((r) => [r.teamName, r.points]));
@@ -277,7 +277,7 @@ test('rosa in bozza di una settimana gia\' chiusa: viene congelata e i punti arr
   const pick = opts[0].participants.find((p) => !['p300', 'p500'].includes(p.playerId)).playerId;
   await core.saveRoster(a, [pick]);
   // chiusura: snapshot della settimana creato (solo Alice ha una rosa)
-  h.at('2026-11-24', 15, 1);
+  h.at('2026-11-25', 0, 1);
   await core.ensureSnapshots();
   assert.equal((await db.get('SELECT COUNT(*) AS n FROM snapshot_weeks WHERE week_start = ?', [W])).n, 1);
   // una rosa compare in bozza dopo la chiusura (es. salvata con la finestra di collaudo)
@@ -342,7 +342,7 @@ test('Capitano: mandato di 12 settimane, poi rinnovo (anche a finestra chiusa)',
   assert.equal((await core.getState(a)).captain.weeksLeft, 12);
 
   // scaduto, finestra chiusa: il nuovo mandato parte dalla settimana dopo (niente punti sui risultati gia' noti)
-  h.at('2027-02-16', 16, 0);
+  h.at('2027-02-17', 0, 30);
   assert.equal((await core.context()).open, false);
   const b2 = await core.getState(b);
   assert.equal(b2.captainExpired, true);

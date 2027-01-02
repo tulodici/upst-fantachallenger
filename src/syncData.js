@@ -63,7 +63,7 @@ export async function syncManualData({ core, db, bot, dir = process.env.DATA_DIR
     if (r.removedPlayers) report.push(`⚠️ ${r.removedPlayers} giocatori non più nei tabelloni (ritiri o cambi): ${r.withdrawn.length} scelte da correggere`);
     for (const w of r.withdrawn ?? []) {
       if (String(w.telegramId).startsWith('demo-')) continue;
-      await bot.sendMessage?.(w.telegramId, `⚠️ ${w.player} non è più nel tabellone di ${w.tournament} (ritiro o cambio). Apri l'app e cambia la scelta entro martedì alle 15:00.`, { openApp: true });
+      await bot.sendMessage?.(w.telegramId, `⚠️ ${w.player} non è più nel tabellone di ${w.tournament} (ritiro o cambio). Apri l'app e cambia la scelta entro martedì alle 23:59.`, { openApp: true });
     }
   }
 

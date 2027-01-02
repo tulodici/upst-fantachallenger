@@ -56,11 +56,11 @@ test('finestra di selezione Europe/Rome, anche con ora legale (RL-13, RT-05)', (
   assert.equal(dayOfWeekOf('2026-11-23'), 1); // lunedi'
   const w = windowOf('2026-11-23'); // inverno: UTC+1
   assert.equal(w.opens.toISOString(), '2026-11-22T23:01:00.000Z');
-  assert.equal(w.closes.toISOString(), '2026-11-24T14:00:00.000Z');
+  assert.equal(w.closes.toISOString(), '2026-11-24T22:59:00.000Z');
   const s = windowOf('2026-06-22'); // estate: UTC+2
-  assert.equal(s.closes.toISOString(), '2026-06-23T13:00:00.000Z');
-  assert.equal(windowState(new Date('2026-11-24T13:59:00Z')).open, true);
-  assert.equal(windowState(new Date('2026-11-24T14:00:00Z')).open, false);
+  assert.equal(s.closes.toISOString(), '2026-06-23T21:59:00.000Z');
+  assert.equal(windowState(new Date('2026-11-24T22:58:00Z')).open, true);
+  assert.equal(windowState(new Date('2026-11-24T22:59:00Z')).open, false);
   assert.equal(windowState(new Date('2026-11-22T23:00:30Z')).open, false); // 00:00:30 di lunedi'
   assert.equal(windowState(new Date('2026-11-22T23:01:00Z')).open, true);
 });

@@ -59,9 +59,9 @@ export function romeToUtc(dateStr, hh, mm = 0) {
   return new Date(t);
 }
 
-/** Finestra di selezione della settimana `weekStart`: lunedi' 00:01 – martedi' 15:00 (RL-13). */
+/** Finestra di selezione della settimana `weekStart`: lunedi' 00:01 – martedi' 23:59 (RL-13). */
 export function windowOf(weekStart) {
-  return { opens: romeToUtc(weekStart, 0, 1), closes: romeToUtc(addDays(weekStart, 1), 15, 0) };
+  return { opens: romeToUtc(weekStart, 0, 1), closes: romeToUtc(addDays(weekStart, 1), 23, 59) };
 }
 
 export function windowState(now) {
