@@ -7,6 +7,8 @@ Senza API esterna i job `ranking`, `draws` e `results` leggono questi file. Dopo
 - `draws/<lunedì>.json` — `{ "tournaments": [ { "id", "name", "location", "draw": [ { "name", "country", "seed" } ] } ] }`
   Il tabellone è nell'ordine ufficiale: due giocatori consecutivi sono una partita del primo turno (`{ "name": "BYE" }` per i bye).
   `seed`: numero = testa di serie (niente bonus Underdog); `"Q"`, `"WC"`, `"LL"` = tipo di ingresso; vuoto = ammesso direttamente senza testa di serie.
+- **Nome dei tornei**: sempre `<Città> Challenger <bandiera>`, come su tennistack.com (es. `Los Angeles Challenger 🇨🇱`, `Canberra Challenger 🇦🇺`); `location` resta vuoto perché paese e città sono già nel nome.
+  Nel tabellone di tennistack i numeri 1–8 prima del nome sono le teste di serie (`seed`); gli altri numeri dell'elenco sono solo l'ordine di lista.
 - `results/<lunedì>.json` — `{ "tournaments": [ { "id", "status": "concluded"|"cancelled", "winner", "finalist", "semifinalists": ["…","…"] } ] }`
 
 ## Nomi e alias

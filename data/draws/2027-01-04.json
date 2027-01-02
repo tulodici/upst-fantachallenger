@@ -3,32 +3,32 @@
   "tournaments": [
     {
       "id": "2027-01-04-canberra",
-      "name": "Canberra International",
-      "location": "Canberra, Australia",
+      "name": "Canberra Challenger 🇦🇺",
+      "location": null,
       "draw": []
     },
     {
       "id": "2027-01-04-bengaluru",
-      "name": "Bengaluru Open",
-      "location": "Bengaluru, India",
+      "name": "Bengaluru Challenger 🇮🇳",
+      "location": null,
       "draw": []
     },
     {
       "id": "2027-01-04-noumea",
-      "name": "BNC Tennis Open",
-      "location": "Nouméa, Nuova Caledonia",
+      "name": "Nouméa Challenger 🇳🇨",
+      "location": null,
       "draw": []
     },
     {
       "id": "2027-01-04-biobio",
-      "name": "Challenger del Biobío",
-      "location": "Los Ángeles, Cile",
+      "name": "Los Angeles Challenger 🇨🇱",
+      "location": null,
       "draw": []
     },
     {
       "id": "2027-01-04-nottingham",
-      "name": "Lexus Nottingham Challenger",
-      "location": "Nottingham, Gran Bretagna",
+      "name": "Nottingham Challenger 🇬🇧",
+      "location": null,
       "draw": []
     }
   ]
